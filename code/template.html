@@ -436,7 +436,7 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
     <div class="card reveal"><h3>From 187 firms to three samples</h3><div class="funnel" id="funnel" style="margin-top:12px"></div><div class="cap">Funding amounts are disclosed for only <b id="fdisc"></b> firms. Unfunded firms enter Sample B as zero, firms with undisclosed rounds are dropped.</div></div>
     <div class="card reveal"><h3>Variables</h3><div class="tblwrap"><table class="tbl"><tr><th>Role</th><th>Variable</th><th>Definition</th></tr>
       <tr><td><span class="chip" style="background:var(--b-soft);color:var(--b)">Y</span></td><td>lfund, lemp, funded, alive</td><td>log(1 + funding $), log employees, any institutional round, not deadpooled</td></tr>
-      <tr><td><span class="chip" style="background:var(--p-soft);color:var(--p)">X</span></td><td>scope</td><td>Tracxn segment tags, 1 + the [+N] count</td></tr>
+      <tr><td><span class="chip" style="background:var(--p-soft);color:var(--p)">X</span></td><td>scope</td><td>Number of Tracxn business segments, the categories Tracxn tags a firm with, such as deepfake detection, face liveness or photo verification</td></tr>
       <tr><td><span class="chip" style="background:var(--v-soft);color:var(--v)">M</span></td><td>genai</td><td>1 if founded 2022 or later</td></tr>
       <tr><td><span class="chip" style="background:var(--r-soft);color:#11875d">C</span></td><td>age, us, india, deepfake</td><td>years since founding, HQ dummies, deepfake-focused segment (robustness)</td></tr></table></div>
       <div class="note">Robust HC1 standard errors on all OLS models. Logit for binary outcomes.</div></div>
@@ -453,7 +453,7 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
     <div class="card reveal"><h3>Broader firms are funded more often</h3><div class="chart"><canvas id="cShare"></canvas></div><div class="cap">Share of the 128 firms in Sample B with institutional funding.</div></div>
     <div class="card reveal"><h3>Summary across all eight models</h3><div class="tblwrap"><table class="tbl" id="tFit"></table></div></div>
   </div>
-  <div class="card reveal" style="margin-top:20px" id="sankeyCard"><h3>Where 128 peer firms end up, by era and breadth</h3><div class="cap">Ribbon width is the number of firms. Hover a ribbon to isolate it. Young firms are funded less often at every breadth.</div><svg class="sankey" id="sankey" viewBox="0 0 1000 420" style="width:100%;height:auto;margin-top:8px"></svg></div>
+  <div class="card reveal" style="margin-top:20px" id="sankeyCard"><h3>Where 128 peer firms end up, by era and breadth</h3><div class="cap">Ribbon width is the number of firms. Hover a ribbon to isolate it. A segment is a business category Tracxn tags a firm with, such as deepfake detection, face liveness or photo verification. A firm tagged with four segments sells across four product areas. Young firms are funded less often at every breadth.</div><svg class="sankey" id="sankey" viewBox="0 0 1000 420" style="width:100%;height:auto;margin-top:8px"></svg></div>
   <div class="grid g3" style="margin-top:20px">
     <div class="card reveal"><h3>Scope distribution</h3><div class="chart short"><canvas id="cHist"></canvas></div></div>
     <div class="card reveal"><h3>Where peers are based</h3><div class="chart short"><canvas id="cCountry"></canvas></div></div>

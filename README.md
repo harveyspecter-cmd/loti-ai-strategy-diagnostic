@@ -55,7 +55,7 @@ $$Y = \beta_0 + \beta_1 X + \beta_2 M + \beta_3 (X \times M) + \gamma \cdot \tex
 <details>
 <summary><b>Show the external regression output</b></summary>
 
-Sample is Tracxn's synthetic media detection sector, 187 firms. X is scope (Tracxn segment count), M is founded in 2022 or later, controls are age, US and India. All OLS models use HC1 robust errors.
+Sample is Tracxn's synthetic media detection sector, 187 firms. X is scope, the number of business segments Tracxn tags a firm with (for example deepfake detection, face liveness, photo verification), M is founded in 2022 or later, controls are age, US and India. All OLS models use HC1 robust errors.
 
 | Outcome | n | scope, older firms | scope, GenAI-era firms | interaction | R² |
 |---|---|---|---|---|---|
