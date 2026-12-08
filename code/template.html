@@ -118,6 +118,39 @@ input[type=range]{accent-color:#7c5cff}
 .weights input{accent-color:var(--p)}
 .weights .wt{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
 #plank{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 170px}
+
+/* scroll motion */
+.gauge .arc{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .gauge .arc,.gauge.in .arc{stroke-dashoffset:var(--off)}
+.sankey path{opacity:0;transform:scaleX(.2);transform-origin:left;transform-box:view-box}
+.in .sankey path{animation:ribbon 1.2s forwards cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--d)*60ms)}
+@keyframes ribbon{to{opacity:.55;transform:none}}
+.stage{opacity:0;transform:translateY(30px)}
+.engine.in .stage{animation:rise .8s forwards;animation-delay:calc(var(--k)*.18s)}
+.hc{opacity:0;transform:translateY(24px) scale(.97)}.in .hc{animation:rise .7s forwards;animation-delay:calc(var(--k)*.12s)}
+.phase{opacity:0;transform:translateX(-30px)}.in .phase{animation:rise .8s forwards;animation-delay:calc(var(--k)*.2s)}
+.srcs div{opacity:0;transform:translateX(-20px)}.in .srcs div{animation:rise .6s forwards;animation-delay:calc(var(--k)*.1s)}
+/* document theme, used to render report figures */
+html.doc body{background:#fff;color:#1a1a2e;font-family:"Times New Roman",Times,serif}
+html.doc{--ink:#1a1a2e;--ink2:#333a4d;--muted:#5b6478;--line:#c9d3e6;--bg:#fff;--card:#fff;--p:#1f4e9a;--p-soft:#e6edf8;--b:#c8641e;--b-soft:#fbeee4;--r-:#2e7d5b;--r-soft:#e4f2ea;--v:#5a4bb0;--v-soft:#ecebf8;--warn-soft:#fbf2dc;--bad-soft:#fbe6e6;--font:"Times New Roman",Times,serif;--shadow:none}
+html.doc .card,html.doc .stage,html.doc .tile,html.doc .hc,html.doc .step,html.doc .side,html.doc .engine,html.doc .gatebox{box-shadow:none!important;background:#fff!important;border:1.2px solid #c9d3e6!important;animation:none!important;opacity:1!important;transform:none!important}
+html.doc .card::after,html.doc .tile::before{display:none}
+html.doc .card h3,html.doc .chead h2{color:#002060!important;background:none!important;-webkit-text-fill-color:#002060}
+html.doc .stage .orb{box-shadow:none;background:var(--c);color:#fff;animation:none}
+html.doc .stage b,html.doc .tile .big,html.doc .out b{text-shadow:none}
+html.doc .sankey text{fill:#1a1a2e;font-family:"Times New Roman",serif;font-size:13px}
+html.doc .sankey path{opacity:.6!important;transform:none!important;animation:none!important}
+html.doc .side.pa{background:#f3f7fd!important}html.doc .side.bu{background:#fdf6f1!important}
+html.doc .side.pa .evid{background:#e4f2ea;color:#1e5e42}html.doc .side.bu .evid{background:#fbe6e6;color:#8a2323}
+html.doc .phase,html.doc .srcs div{opacity:1;transform:none;animation:none}
+html.doc .phase{box-shadow:none}
+html.doc .hub{box-shadow:none}
+html.doc .weights label{background:#fff}
+html.doc .tbl th{background:#e6edf8;color:#002060}
+html.doc .note{background:#f3f6fb}
+html.doc .cap{color:#5b6478}
+html.doc *{transition:none!important}
+html.doc #tilt,html.doc #sP,html.doc #sB{fill:#1a1a2e}html.doc #plank g rect{fill:#fff}html.doc .ctrls,html.doc select,html.doc .tabs{display:none}html.doc section.ch,html.doc section.alt{background:#fff}html.doc .hub{background:linear-gradient(135deg,#002060,#1f4e9a)!important}html.doc polygon{fill:#002060}
 /* kpi tiles */
 .tile{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .tile::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--p))}
@@ -159,7 +192,7 @@ input[type=range]{accent-color:#7c5cff}
 /* gauges */
 .gauge{text-align:center}
 .gauge svg{width:150px;height:96px}
-.gauge .gv{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:-34px}
+.gauge .gv{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:4px}
 .gauge .gl{font-size:13px;color:var(--ink2);margin-top:10px}
 /* method strip */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
@@ -304,10 +337,10 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
   <div class="chead reveal"><div class="num">1</div><div><span class="pill p">MSME profile</span><h2>A four year old likeness protection firm with SME scale</h2><div class="sub">Founded in 2022 by Luke Arrigoni (CEO), Rebekah Arrigoni and Hirak Chhatbar (CTO). Watchtower scans the web with face recognition and 27 other models and files takedowns automatically. Clients arrive mostly through WME and CAA. About 99 percent of costs are fixed scanning costs.</div></div></div>
   <div class="grid g4 reveal" id="tiles"></div>
   <div class="engine reveal" id="engine"><svg class="wire" preserveAspectRatio="none" viewBox="0 0 1000 200"><path id="wp" d="M60 100 L940 100" stroke="#2a78d6" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2s" repeatCount="indefinite"/></path></svg>
-<div class="stage" style="--c:#2a78d6"><div class="orb">&#128269;</div><b>100M+</b><span>images and videos scanned a day with face recognition and 27 other models</span></div>
-<div class="stage" style="--c:#eb6834"><div class="orb">&#9888;</div><b>290M</b><span>misuses flagged in a year, 7M deepfakes and 400K impersonators</span></div>
-<div class="stage" style="--c:#1baf7a"><div class="orb">&#10004;</div><b>95%</b><span>of takedowns succeed within 17 hours, filed automatically</span></div>
-<div class="stage" style="--c:#7c5cff"><div class="orb">&#129309;</div><b>2026</b><span>Interchange licenses consented likeness to GenAI. Where should it live?</span></div></div>
+<div class="stage" style="--k:0;--c:#2a78d6"><div class="orb">&#128269;</div><b>100M+</b><span>images and videos scanned a day with face recognition and 27 other models</span></div>
+<div class="stage" style="--k:1;--c:#eb6834"><div class="orb">&#9888;</div><b>290M</b><span>misuses flagged in a year, 7M deepfakes and 400K impersonators</span></div>
+<div class="stage" style="--k:2;--c:#1baf7a"><div class="orb">&#10004;</div><b>95%</b><span>of takedowns succeed within 17 hours, filed automatically</span></div>
+<div class="stage" style="--k:3;--c:#7c5cff"><div class="orb">&#129309;</div><b>2026</b><span>Interchange licenses consented likeness to GenAI. Where should it live?</span></div></div>
 <div class="cap" style="margin-top:6px">Loti's engine, protection first and licensing next. TheWrap (2025), Adaptive Security (n.d.), PR Newswire (2025), Loti AI (n.d.-a)</div>
   <div class="card reveal" style="margin-top:20px"><h3>From a consumer tool to celebrities, then to licensing</h3><div class="cap">Funding, partnerships and products, 2022 to 2026. Hover a marker for detail.</div><div class="tl" id="timeline"></div></div>
   <div class="grid g3" style="margin-top:20px">
@@ -449,12 +482,12 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
   <div class="chead reveal"><div class="num">7</div><div><span class="pill v">Continuous data system</span><h2>Light records on tools Loti already uses</h2><div class="sub">Loti gathers rich operational data. What it lacks is decision data in one place. Six records feed one warehouse and one founders' dashboard, reviewed monthly.</div></div></div>
   <div class="flow reveal">
     <div class="srcs">
-      <div style="--c:var(--p)"><b>Partner pipeline</b><small>Freshworks CRM &middot; H1</small></div>
-      <div style="--c:var(--v)"><b>Opt-in fields</b><small>Client portal &middot; H2, H3</small></div>
-      <div style="--c:var(--b)"><b>Licensing API metering</b><small>Daily calls, paid generations &middot; H1, H4</small></div>
-      <div style="--c:var(--warn)"><b>POC register</b><small>Shared sheet &middot; H4, H5</small></div>
-      <div style="--c:var(--r-)"><b>Takedown log</b><small>Existing &middot; H5, moderators</small></div>
-      <div style="--c:#64748b"><b>Finance sheet</b><small>Rippling &middot; H5</small></div>
+      <div style="--k:0;--c:var(--p)"><b>Partner pipeline</b><small>Freshworks CRM &middot; H1</small></div>
+      <div style="--k:1;--c:var(--v)"><b>Opt-in fields</b><small>Client portal &middot; H2, H3</small></div>
+      <div style="--k:2;--c:var(--b)"><b>Licensing API metering</b><small>Daily calls, paid generations &middot; H1, H4</small></div>
+      <div style="--k:3;--c:var(--warn)"><b>POC register</b><small>Shared sheet &middot; H4, H5</small></div>
+      <div style="--k:4;--c:var(--r-)"><b>Takedown log</b><small>Existing &middot; H5, moderators</small></div>
+      <div style="--k:5;--c:#64748b"><b>Finance sheet</b><small>Rippling &middot; H5</small></div>
     </div>
     <div class="arrow"></div>
     <div class="hub" style="background:linear-gradient(135deg,#1b2a4a,#2a78d6)"><b>Cloud data warehouse</b><small>joins on client and partner IDs</small></div>
@@ -496,9 +529,9 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
 <text id="tilt" x="300" y="292" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="700"></text></svg></div></div>
 <div id="roadWrap">
   <div class="road reveal" style="margin-top:22px">
-    <div class="phase" style="background:linear-gradient(135deg,#2a78d6,#1b4f9a)"><h4>Set up and go live</h4><small>Months 0 to 3</small><ul><li>Pipeline, opt-in fields and POC register</li><li>Take Kling and Seedance live and measure usage</li><li>Paid pilot of Loti's tool with a few small advertisers</li></ul><div class="gate">Gate 1, month 3. Are partner calls rising?</div></div>
-    <div class="phase" style="background:linear-gradient(135deg,#7c5cff,#4d33c9)"><h4>Test</h4><small>Months 3 to 6</small><ul><li>Randomised pilot for H4</li><li>Monthly hypothesis reviews</li><li>Track partner API calls by size</li></ul><div class="gate">Gate 2, month 6. Did paid generations pass the threshold?</div></div>
-    <div class="phase" style="background:linear-gradient(135deg,#eb6834,#c0461a)"><h4>Scale what passes</h4><small>Months 6 to 12</small><ul><li>Scale partners or own tool</li><li>India as a licensing test market</li><li>Quarterly framework review</li></ul><div class="gate">Decision gates, not dates, set the pace</div></div>
+    <div class="phase" style="--k:0;background:linear-gradient(135deg,#2a78d6,#1b4f9a)"><h4>Set up and go live</h4><small>Months 0 to 3</small><ul><li>Pipeline, opt-in fields and POC register</li><li>Take Kling and Seedance live and measure usage</li><li>Paid pilot of Loti's tool with a few small advertisers</li></ul><div class="gate">Gate 1, month 3. Are partner calls rising?</div></div>
+    <div class="phase" style="--k:1;background:linear-gradient(135deg,#7c5cff,#4d33c9)"><h4>Test</h4><small>Months 3 to 6</small><ul><li>Randomised pilot for H4</li><li>Monthly hypothesis reviews</li><li>Track partner API calls by size</li></ul><div class="gate">Gate 2, month 6. Did paid generations pass the threshold?</div></div>
+    <div class="phase" style="--k:2;background:linear-gradient(135deg,#eb6834,#c0461a)"><h4>Scale what passes</h4><small>Months 6 to 12</small><ul><li>Scale partners or own tool</li><li>India as a licensing test market</li><li>Quarterly framework review</li></ul><div class="gate">Decision gates, not dates, set the pace</div></div>
   </div></div>
   <div class="card reveal" style="margin-top:20px"><h3>Signals to monitor</h3><div class="grid g5" style="gap:10px;margin-top:10px">
     <div class="tile" style="--c:var(--p)"><div class="lbl"><b>H1</b> live partners and daily verification calls</div></div>
@@ -527,6 +560,7 @@ python code/04_figures.py           # static PNG figures</pre>
   <p style="font-size:13px;color:#64748b;margin-top:26px">Sushant Gaurav &middot; FSTDDM &middot; IIM Ahmedabad &middot; BPGP 2025-27</p>
 </div></footer>
 
+<script>if(location.search.includes("doc"))document.documentElement.classList.add("doc")</script>
 <script>__CHARTJS__</script>
 <script>
 const M = __METRICS__;

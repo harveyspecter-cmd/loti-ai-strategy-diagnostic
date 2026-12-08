@@ -1,5 +1,6 @@
 (function(){
-const C={p:'#2a78d6',b:'#eb6834',r:'#1baf7a',v:'#7c5cff',w:'#eda100',x:'#e34948',g:'#94a3b8',n:'#e8eefc',ink:'#e8eefc'};
+const DOC=document.documentElement.classList.contains('doc');
+const C={p:'#2a78d6',b:'#eb6834',r:'#1baf7a',v:'#7c5cff',w:'#eda100',x:'#e34948',g:'#94a3b8',n:DOC?'#1a1a2e':'#e8eefc',ink:DOC?'#1a1a2e':'#e8eefc'};
 Chart.defaults.font.family='Inter,"Segoe UI",Roboto,Arial,sans-serif';
 Chart.defaults.color='#9aa8c2';Chart.defaults.borderColor='#1f2b45';
 Chart.defaults.plugins.legend.labels.usePointStyle=true;
@@ -8,11 +9,17 @@ Chart.defaults.maintainAspectRatio=false;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=v=>v>=1e6?'$'+fmt(v/1e6,1)+'M':v>=1e3?'$'+fmt(v/1e3,0)+'K':'$'+fmt(v,2);
-const grid={color:'#1a2540'};
-const charts={};
-function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);return charts[id]}
+const grid={color:DOC?'#e3e8f2':'#1a2540'};
+const charts={},pend={};
+if(DOC){Chart.defaults.animation=false;Chart.defaults.color='#333a4d';Chart.defaults.borderColor='#d5dcea';Chart.defaults.font.family='"Times New Roman",Times,serif';Chart.defaults.font.size=13}
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;lazy.unobserve(e.target);if(pend[id]){charts[id]=new Chart(e.target,pend[id]);delete pend[id]}}}),{threshold:.25});
+function mk(id,cfg){if(charts[id]){charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);return}
+ if(DOC){charts[id]=new Chart(document.getElementById(id),cfg);return}
+ if(!pend[id])lazy.observe(document.getElementById(id));pend[id]=cfg;
+ cfg.options=cfg.options||{};cfg.options.animation={duration:1400,easing:'easeOutQuart',delay:c=>c.type==='data'&&c.mode==='default'?c.dataIndex*90+c.datasetIndex*150:0}}
 
 document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+addEventListener('scroll',()=>{const f=document.querySelector('.hfork');if(f)f.style.transform=`translateY(${scrollY*.25}px) rotate(${scrollY*.01}deg)`;});
 /* progress, nav, reveal, counters */
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur='';$$('section.ch').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});$$('nav.top a.ch').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))});
@@ -64,7 +71,7 @@ mk('cRev',{type:'bar',data:{labels:O.revenue.map(r=>r.source),datasets:[{data:O.
 
 /* 2 gauges */
 function gauge(el,val,max,txt,c){const a=Math.PI*(val/max);const x=75-60*Math.cos(a),y=80-60*Math.sin(a);
-  $(el).innerHTML=`<svg viewBox="0 0 150 96"><path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="#1f2b45" stroke-width="14" stroke-linecap="round"/><path d="M15 80 A60 60 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg><div class="gv" style="color:${c}">${txt}</div>`}
+  $(el).innerHTML=`<svg viewBox="0 0 150 96"><path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="${DOC?'#e3e8f2':'#1f2b45'}" stroke-width="14" stroke-linecap="round"/><path d="M15 80 A60 60 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round" class="arc" pathLength="200" style="--off:0"/></svg><div class="gv" style="color:${c}">${txt}</div>`}
 gauge('#g1',7,10,'7/10',C.b);gauge('#g2',70,100,'70%',C.p);gauge('#g3',99,100,'99%',C.r);gauge('#g4',3,5,'2 to 3',C.v);
 
 /* 3 hypothesis cards */
@@ -74,7 +81,7 @@ const H=[
  {id:'H3',c:'#0ea5b7',t:'Tenure lifts opt-in',x:'Months on Watchtower',y:'Licensing opt-in',z:'Protection builds the trust to license',v:'Plausible, untested',vc:'#fdf4dd',vt:'#a26f00'},
  {id:'H4',c:C.b,t:'Own tool earns paid generations',x:'Pilot access for small advertisers',y:'Paid generations, repeat rate',z:'Legal celebrity content is otherwise costly',v:'Weak, risky',vc:'#fdecec',vt:'#a12b2a'},
  {id:'H5',c:C.r,t:'Parallel bets keep quality',x:'Engineer-weeks on POCs',y:'Takedown success and time',z:'Costs are 99% fixed, AI lifts engineering output',v:'Mixed',vc:'#eef2f6',vt:'#475569'}];
-$('#hcards').innerHTML=H.map(h=>`<div class="hc"><div class="hid"><b style="background:${h.c}">${h.id}</b></div><h4>${h.t}</h4><div class="xyz"><span><em>X</em>${h.x}</span><span><em>Y</em>${h.y}</span><span><em>Z</em>${h.z}</span></div><div class="verd" style="background:${h.vc};color:${h.vt}">${h.v}</div></div>`).join('');
+$('#hcards').innerHTML=H.map((h,i)=>`<div class="hc" style="--k:${i}"><div class="hid"><b style="background:${h.c}">${h.id}</b></div><h4>${h.t}</h4><div class="xyz"><span><em>X</em>${h.x}</span><span><em>Y</em>${h.y}</span><span><em>Z</em>${h.z}</span></div><div class="verd" style="background:${h.vc};color:${h.vt}">${h.v}</div></div>`).join('');
 $('#tMod').innerHTML='<tr><th>Moderator</th><th>Predicted effect</th><th>Measure</th></tr>'+I.moderators.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('');
 
 /* 4 C1 */
@@ -121,7 +128,7 @@ $('#sB3').addEventListener('input',inter);inter();
 $('#tSpec').innerHTML='<tr><th>H</th><th>Unit</th><th>Y</th><th>X</th><th>M</th><th>Controls</th><th>Supports if</th></tr>'+I.specs.map(s=>`<tr><td><b>${s.h}</b></td><td>${s.unit}</td><td>${s.y}</td><td>${s.x}</td><td>${s.m}</td><td>${s.controls}</td><td>${s.supports_if.replace(/b(\d)/g,'&beta;<sub>$1</sub>')}</td></tr>`).join('');
 
 /* 5 funnel */
-const S=R.samples;const fn=[[S.raw,'All Tracxn peers',C.n],[S.C_survival,'C, survival, founding year known',C.g],[S.B_funding,'B, funding, amount known or unfunded',C.p],[S.A_employees,'A, firm size, employees known',C.v]];
+const S=R.samples;const fn=[[S.raw,'All Tracxn peers','#334155'],[S.C_survival,'C, survival, founding year known',C.g],[S.B_funding,'B, funding, amount known or unfunded',C.p],[S.A_employees,'A, firm size, employees known',C.v]];
 $('#funnel').innerHTML=fn.map(f=>`<div class="fbar" data-w="${f[0]/S.raw*100}" style="background:${f[2]}"><span>${f[1]}</span><small>${f[0]}</small></div>`).join('');
 $('#fdisc').textContent=S.funding_disclosed;
 
@@ -209,17 +216,18 @@ function gate(){const pa=+$('#sPart').value,ca=+$('#sCalls').value,ge=+$('#sGen'
 
 
 /* sankey */
+var ri;
 (function(){const fs=R.funded_share,eras=['Founded before 2022','Founded 2022 or later'],bk=['1 segment','2 to 3 segments','4 or more segments'];
  const ec={'Founded before 2022':'#94a3b8','Founded 2022 or later':'#2a78d6'};const S=document.getElementById('sankey');const tot=fs.reduce((s,r)=>s+r.n,0);const H=360,k=H/tot,gap=10;
  let out='';const nE={},nB={};let y=20;
  eras.forEach(e=>{const n=fs.filter(r=>r.era===e).reduce((s,r)=>s+r.n,0);nE[e]={y,h:n*k,n,o:0};y+=n*k+gap*2});
  y=10;eras.forEach(e=>bk.forEach(b=>{const r=fs.find(x=>x.era===e&&x.bucket===b);nB[e+b]={y,h:r.n*k,r,o:0};y+=r.n*k+gap}));
  const fN=fs.reduce((s,r)=>s+Math.round(r.n*r.funded_share),0);const nF={Funded:{y:40,h:fN*k,o:0},'Not funded':{y:40+fN*k+40,h:(tot-fN)*k,o:0}};
- const rib=(x0,y0,h0,x1,y1,c,op,ttl)=>{const m=(x0+x1)/2;return `<path d="M${x0} ${y0} C${m} ${y0} ${m} ${y1} ${x1} ${y1} L${x1} ${y1+h0} C${m} ${y1+h0} ${m} ${y0+h0} ${x0} ${y0+h0}Z" fill="${c}" opacity="${op}"><title>${ttl}</title></path>`};
+ const rib=(x0,y0,h0,x1,y1,c,op,ttl)=>{const m=(x0+x1)/2;ri=(typeof ri==='number'?ri+1:0);return `<path style="--d:${ri}" d="M${x0} ${y0} C${m} ${y0} ${m} ${y1} ${x1} ${y1} L${x1} ${y1+h0} C${m} ${y1+h0} ${m} ${y0+h0} ${x0} ${y0+h0}Z" fill="${c}" opacity="${op}"><title>${ttl}</title></path>`};
  eras.forEach(e=>bk.forEach(b=>{const N=nB[e+b],E=nE[e];out+=rib(170,E.y+E.o,N.h,420,N.y,ec[e],.55,`${e}, ${b}: ${N.r.n} firms`);E.o+=N.h;
    const f=Math.round(N.r.n*N.r.funded_share),u=N.r.n-f;[[f,'Funded','#1baf7a'],[u,'Not funded','#475569']].forEach(([c,lab,col])=>{if(!c)return;const T=nF[lab];out+=rib(560,N.y+N.o,c*k,820,T.y+T.o,col,.5,`${e}, ${b}: ${c} ${lab.toLowerCase()}`);N.o+=c*k;T.o+=c*k})}));
  eras.forEach(e=>{const E=nE[e];out+=`<rect x="150" y="${E.y}" width="20" height="${E.h}" rx="4" fill="${ec[e]}"/><text x="140" y="${E.y+E.h/2}" text-anchor="end" font-weight="700">${e.replace('Founded ','')}</text><text x="140" y="${E.y+E.h/2+16}" text-anchor="end" fill="#8391ab">${E.n} firms</text>`});
- Object.values(nB).forEach(N=>{out+=`<rect x="420" y="${N.y}" width="140" height="${Math.max(N.h,2)}" rx="4" fill="#1a2540"/><text x="490" y="${N.y+N.h/2+4}" text-anchor="middle" font-size="11">${N.r.bucket}, ${Math.round(N.r.funded_share*100)}%</text>`});
+ Object.values(nB).forEach(N=>{out+=`<rect x="420" y="${N.y}" width="140" height="${Math.max(N.h,2)}" rx="4" fill="${DOC?'#e6edf8':'#1a2540'}"/><text x="490" y="${N.y+N.h/2+4}" text-anchor="middle" font-size="11">${N.r.bucket}, ${Math.round(N.r.funded_share*100)}%</text>`});
  Object.entries(nF).forEach(([l,T])=>{out+=`<rect x="820" y="${T.y}" width="20" height="${T.h}" rx="4" fill="${l==='Funded'?'#1baf7a':'#475569'}"/><text x="850" y="${T.y+T.h/2}" font-weight="700">${l}</text><text x="850" y="${T.y+T.h/2+16}" fill="#8391ab">${l==='Funded'?fN:tot-fN} firms</text>`});
  S.innerHTML=out})();
 /* seesaw */
