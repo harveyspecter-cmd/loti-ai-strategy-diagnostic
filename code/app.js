@@ -1,17 +1,18 @@
 (function(){
-const C={p:'#2a78d6',b:'#eb6834',r:'#1baf7a',v:'#7c5cff',w:'#eda100',x:'#e34948',g:'#94a3b8',n:'#0b1220',ink:'#0f172a'};
+const C={p:'#2a78d6',b:'#eb6834',r:'#1baf7a',v:'#7c5cff',w:'#eda100',x:'#e34948',g:'#94a3b8',n:'#e8eefc',ink:'#e8eefc'};
 Chart.defaults.font.family='Inter,"Segoe UI",Roboto,Arial,sans-serif';
-Chart.defaults.color='#64748b';
+Chart.defaults.color='#9aa8c2';Chart.defaults.borderColor='#1f2b45';
 Chart.defaults.plugins.legend.labels.usePointStyle=true;
 Chart.defaults.plugins.legend.labels.boxWidth=8;
 Chart.defaults.maintainAspectRatio=false;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=v=>v>=1e6?'$'+fmt(v/1e6,1)+'M':v>=1e3?'$'+fmt(v/1e3,0)+'K':'$'+fmt(v,2);
-const grid={color:'#eef2f6'};
+const grid={color:'#1a2540'};
 const charts={};
 function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);return charts[id]}
 
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
 /* progress, nav, reveal, counters */
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur='';$$('section.ch').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});$$('nav.top a.ch').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))});
@@ -63,7 +64,7 @@ mk('cRev',{type:'bar',data:{labels:O.revenue.map(r=>r.source),datasets:[{data:O.
 
 /* 2 gauges */
 function gauge(el,val,max,txt,c){const a=Math.PI*(val/max);const x=75-60*Math.cos(a),y=80-60*Math.sin(a);
-  $(el).innerHTML=`<svg viewBox="0 0 150 96"><path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="#eef2f6" stroke-width="14" stroke-linecap="round"/><path d="M15 80 A60 60 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg><div class="gv" style="color:${c}">${txt}</div>`}
+  $(el).innerHTML=`<svg viewBox="0 0 150 96"><path d="M15 80 A60 60 0 0 1 135 80" fill="none" stroke="#1f2b45" stroke-width="14" stroke-linecap="round"/><path d="M15 80 A60 60 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg><div class="gv" style="color:${c}">${txt}</div>`}
 gauge('#g1',7,10,'7/10',C.b);gauge('#g2',70,100,'70%',C.p);gauge('#g3',99,100,'99%',C.r);gauge('#g4',3,5,'2 to 3',C.v);
 
 /* 3 hypothesis cards */
@@ -189,7 +190,7 @@ $('#klingNote').textContent=`Kling's run rate grew ${O.kling_multiple}x in a yea
 
 /* 8 pillars */
 const pil=[['H1 partners lift volume, partly supported',72,C.r],['Make-or-buy, make rights, buy generation',80,C.r],['External test, no premium for young broad firms',60,C.p],['H2 and H3 supply of faces, plausible',40,C.w],['H4 own tool demand, weak',18,C.x],['H5 capacity for parallel bets, mixed',45,C.g]];
-$('#pillars').innerHTML=pil.map(p=>`<div class="small" style="color:var(--ink2);font-size:13.5px">${p[0]}</div><div class="meter" style="background:#eef2f6"><i data-w="${p[1]}" style="background:${p[2]}"></i></div>`).join('');
+$('#pillars').innerHTML=pil.map(p=>`<div class="small" style="color:var(--ink2);font-size:13.5px">${p[0]}</div><div class="meter" style="background:#1a2540"><i data-w="${p[1]}" style="background:${p[2]}"></i></div>`).join('');
 $('#pillars').closest('.reveal').classList.contains('in')&&$$('#pillars .meter i').forEach(i=>i.style.width=i.dataset.w+'%');
 
 /* gate checker */
