@@ -35,7 +35,8 @@ nav.top a.ch:hover,nav.top a.ch.on{color:#fff;background:rgba(255,255,255,.1)}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fbbf24}
 .hero h1{font-size:clamp(42px,6.4vw,80px);margin:14px 0 12px;letter-spacing:-.01em}
 .hero h1 .pa{color:#93c5fd}.hero h1 .bu{color:#fdba74}
-.hero p.lead{font-size:clamp(17px,2vw,21px);color:#cbd5e1;max-width:800px;margin:0}
+.hero p.lead{font-size:clamp(17px,2vw,21px);color:#cbd5e1;max-width:54%;margin:0}
+@media(max-width:980px){.hfork{display:none}.hero p.lead{max-width:none}}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
 .lens{border-radius:var(--rad);padding:22px 24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:transform .3s,background .3s}
 .lens:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
@@ -83,6 +84,40 @@ section.alt{background:#0a1122}
 .tile .big,.out b{text-shadow:0 0 18px currentColor}
 .note{background:#0c1528}
 input[type=range]{accent-color:#7c5cff}
+
+/* hero fork animation */
+.hfork{position:absolute;right:-10px;top:10px;width:44%;max-width:560px;opacity:.95;pointer-events:none}
+.hfork .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .3s forwards cubic-bezier(.6,0,.2,1)}
+.hfork .draw.b{animation-delay:1.1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hfork .lbl{opacity:0;animation:fade .8s forwards}
+@keyframes fade{to{opacity:1}}
+.hfork .gate{transform-origin:center;transform-box:fill-box;animation:pulse 2s 2.6s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(30px) rotate(2deg);animation:rise .9s calc(var(--i)*.18s + .2s) forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 .pa{background:linear-gradient(90deg,#60a5fa,#93c5fd,#c4b5fd,#60a5fa);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .2s forwards cubic-bezier(.2,.8,.2,1),shim 4s 1.2s linear infinite}
+.hero h1 .bu{background:linear-gradient(90deg,#fb923c,#fdba74,#fca5a5,#fb923c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s .56s forwards cubic-bezier(.2,.8,.2,1),shim 4s 1.6s linear infinite}
+@keyframes shim{to{background-position:300% 0}}
+/* engine */
+.engine{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;padding:24px;border-radius:22px;background:radial-gradient(600px 200px at 50% 0,rgba(42,120,214,.18),transparent),var(--card);border:1px solid var(--line);overflow:hidden}
+.engine svg.wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.stage{position:relative;z-index:1;text-align:center;padding:18px 12px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:transform .3s}
+.stage:hover{transform:translateY(-6px) scale(1.03)}
+.stage .orb{width:78px;height:78px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 30% 30%,var(--c),transparent 70%),#0b1224;box-shadow:0 0 30px var(--c);animation:breath 3s infinite}
+@keyframes breath{50%{box-shadow:0 0 50px var(--c)}}
+.stage b{font-family:var(--serif);font-size:30px;display:block;color:var(--c)}
+.stage span{font-size:13px;color:var(--ink2)}
+/* sankey + seesaw */
+.sankey text{fill:var(--ink);font-size:12px}
+.sankey path{transition:opacity .25s}
+.sankey:hover path{opacity:.25}.sankey path:hover{opacity:.95!important}
+.seesaw{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center}
+.weights label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin:6px 0;font-size:13.5px;cursor:pointer;transition:.2s}
+.weights label:hover{border-color:#2f4a80}
+.weights input{accent-color:var(--p)}
+.weights .wt{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+#plank{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-origin:300px 170px}
 /* kpi tiles */
 .tile{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .tile::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--p))}
@@ -223,8 +258,20 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
 <header class="hero" id="top">
   <canvas id="net"></canvas>
   <div class="wrap">
+    <svg class="hfork" viewBox="0 0 680 360" aria-hidden="true"><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#fb923c"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path class="draw" pathLength="1" d="M20 190 C150 190 170 190 250 190" stroke="#94a3b8" stroke-width="4" fill="none"/>
+<path id="pp" class="draw" pathLength="1" d="M250 190 C330 190 360 80 470 80 S600 70 660 60" stroke="url(#gp)" stroke-width="6" fill="none" filter="url(#glow)"/>
+<path id="pb" class="draw b" pathLength="1" d="M250 190 C330 190 360 290 470 290 S600 300 660 310" stroke="url(#gb)" stroke-width="4" stroke-dasharray="1" fill="none"/>
+<circle cx="250" cy="190" r="10" fill="#0b1220" stroke="#e2e8f0" stroke-width="3"/>
+<g class="lbl" style="animation-delay:.4s"><text x="20" y="172" fill="#cbd5e1" font-size="15" font-weight="700">Loti today</text></g>
+<g class="lbl" style="animation-delay:2.2s"><text x="530" y="44" fill="#93c5fd" font-size="16" font-weight="800">PARTNER · now</text></g>
+<g class="lbl" style="animation-delay:2.6s"><text x="480" y="340" fill="#fdba74" font-size="16" font-weight="800">BUILD · gated pilot</text><g class="gate"><rect x="452" y="272" width="36" height="36" rx="9" fill="#1b1220" stroke="#fb923c" stroke-width="2.5"/><text x="470" y="296" text-anchor="middle" fill="#fb923c" font-size="16">&#128274;</text></g></g>
+<circle r="6" fill="#bfdbfe" filter="url(#glow)"><animateMotion dur="2.6s" begin="2.4s" repeatCount="indefinite" path="M20 190 C150 190 170 190 250 190 C330 190 360 80 470 80 S600 70 660 60"/></circle>
+<circle r="5" fill="#bfdbfe" filter="url(#glow)"><animateMotion dur="2.6s" begin="3.3s" repeatCount="indefinite" path="M20 190 C150 190 170 190 250 190 C330 190 360 80 470 80 S600 70 660 60"/></circle>
+<circle r="5" fill="#fed7aa" filter="url(#glow)"><animateMotion dur="3.4s" begin="3s" repeatCount="indefinite" keyPoints="0;0.78;0.78" keyTimes="0;0.6;1" calcMode="linear" path="M20 190 C150 190 170 190 250 190 C330 190 360 290 470 290 S600 300 660 310"/></circle>
+</svg>
     <div class="kicker">IIM Ahmedabad &middot; FSTDDM &middot; BPGP 2025-27 &middot; Individual assignment</div>
-    <h1><span class="pa">Partner</span> or <span class="bu">build</span>?</h1>
+    <h1><span class="w pa" style="--i:0">Partner</span> <span class="w" style="--i:1">or</span> <span class="w bu" style="--i:2">build</span><span class="w" style="--i:3">?</span></h1>
     <p class="lead">Loti AI protects celebrity likeness online and now licenses it to generative AI. Its critical challenge is where that licensing business should live. This page turns the founder interview, open data and a regression on 187 peer firms into one hypothesis-driven answer, with every number, model and calculation open for you to test.</p>
     <div class="split">
       <div class="lens pa"><div class="tag">Option A &middot; partner</div><div class="verdict">Embed as the approval layer inside GenAI platforms</div>
@@ -256,6 +303,12 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
 <section class="ch alt" id="c1"><div class="wrap">
   <div class="chead reveal"><div class="num">1</div><div><span class="pill p">MSME profile</span><h2>A four year old likeness protection firm with SME scale</h2><div class="sub">Founded in 2022 by Luke Arrigoni (CEO), Rebekah Arrigoni and Hirak Chhatbar (CTO). Watchtower scans the web with face recognition and 27 other models and files takedowns automatically. Clients arrive mostly through WME and CAA. About 99 percent of costs are fixed scanning costs.</div></div></div>
   <div class="grid g4 reveal" id="tiles"></div>
+  <div class="engine reveal" id="engine"><svg class="wire" preserveAspectRatio="none" viewBox="0 0 1000 200"><path id="wp" d="M60 100 L940 100" stroke="#2a78d6" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2s" repeatCount="indefinite"/></path></svg>
+<div class="stage" style="--c:#2a78d6"><div class="orb">&#128269;</div><b>100M+</b><span>images and videos scanned a day with face recognition and 27 other models</span></div>
+<div class="stage" style="--c:#eb6834"><div class="orb">&#9888;</div><b>290M</b><span>misuses flagged in a year, 7M deepfakes and 400K impersonators</span></div>
+<div class="stage" style="--c:#1baf7a"><div class="orb">&#10004;</div><b>95%</b><span>of takedowns succeed within 17 hours, filed automatically</span></div>
+<div class="stage" style="--c:#7c5cff"><div class="orb">&#129309;</div><b>2026</b><span>Interchange licenses consented likeness to GenAI. Where should it live?</span></div></div>
+<div class="cap" style="margin-top:6px">Loti's engine, protection first and licensing next. TheWrap (2025), Adaptive Security (n.d.), PR Newswire (2025), Loti AI (n.d.-a)</div>
   <div class="card reveal" style="margin-top:20px"><h3>From a consumer tool to celebrities, then to licensing</h3><div class="cap">Funding, partnerships and products, 2022 to 2026. Hover a marker for detail.</div><div class="tl" id="timeline"></div></div>
   <div class="grid g3" style="margin-top:20px">
     <div class="card reveal"><h3>Funding raised</h3><div class="chart short"><canvas id="cFund"></canvas></div><div class="cap">Los Angeles Times (2024), Biometric Update (2024), Variety (2025)</div></div>
@@ -367,6 +420,7 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
     <div class="card reveal"><h3>Broader firms are funded more often</h3><div class="chart"><canvas id="cShare"></canvas></div><div class="cap">Share of the 128 firms in Sample B with institutional funding.</div></div>
     <div class="card reveal"><h3>Summary across all eight models</h3><div class="tblwrap"><table class="tbl" id="tFit"></table></div></div>
   </div>
+  <div class="card reveal" style="margin-top:20px" id="sankeyCard"><h3>Where 128 peer firms end up, by era and breadth</h3><div class="cap">Ribbon width is the number of firms. Hover a ribbon to isolate it. Young firms are funded less often at every breadth.</div><svg class="sankey" id="sankey" viewBox="0 0 1000 420" style="width:100%;height:auto;margin-top:8px"></svg></div>
   <div class="grid g3" style="margin-top:20px">
     <div class="card reveal"><h3>Scope distribution</h3><div class="chart short"><canvas id="cHist"></canvas></div></div>
     <div class="card reveal"><h3>Where peers are based</h3><div class="chart short"><canvas id="cCountry"></canvas></div></div>
@@ -436,11 +490,16 @@ pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;ov
       </div>
       <div id="lamps" style="margin-top:10px"></div><div class="decision" id="decision"></div><div class="cap">Thresholds are illustrative. Loti sets each one before the POC starts, per the standardisation rule in section 7.</div></div>
   </div>
+  <div class="card reveal" style="margin-top:20px" id="seesawCard"><h3>Weigh it yourself</h3><div class="cap">Tick the evidence you accept. The beam tips toward the option the evidence favours. Weights are judgement scores taken from the verdicts above.</div>
+<div class="seesaw"><div class="weights" id="weights"></div><svg viewBox="0 0 600 300" style="width:100%"><defs><linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#2a78d6"/><stop offset="1" stop-color="#eb6834"/></linearGradient></defs>
+<polygon points="300,175 262,262 338,262" fill="#1b2a4a" stroke="#2f4a80"/><g id="plank"><rect x="60" y="164" width="480" height="12" rx="6" fill="url(#pl)"/><g><rect x="60" y="104" width="120" height="60" rx="14" fill="#13284a" stroke="#2a78d6" stroke-width="2"/><text x="120" y="132" text-anchor="middle" fill="#93c5fd" font-size="16" font-weight="800">PARTNER</text><text id="sP" x="120" y="153" text-anchor="middle" fill="#e2e8f0" font-size="14">0</text></g><g><rect x="420" y="104" width="120" height="60" rx="14" fill="#3a1e14" stroke="#eb6834" stroke-width="2"/><text x="480" y="132" text-anchor="middle" fill="#fdba74" font-size="16" font-weight="800">BUILD</text><text id="sB" x="480" y="153" text-anchor="middle" fill="#e2e8f0" font-size="14">0</text></g></g>
+<text id="tilt" x="300" y="292" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="700"></text></svg></div></div>
+<div id="roadWrap">
   <div class="road reveal" style="margin-top:22px">
     <div class="phase" style="background:linear-gradient(135deg,#2a78d6,#1b4f9a)"><h4>Set up and go live</h4><small>Months 0 to 3</small><ul><li>Pipeline, opt-in fields and POC register</li><li>Take Kling and Seedance live and measure usage</li><li>Paid pilot of Loti's tool with a few small advertisers</li></ul><div class="gate">Gate 1, month 3. Are partner calls rising?</div></div>
     <div class="phase" style="background:linear-gradient(135deg,#7c5cff,#4d33c9)"><h4>Test</h4><small>Months 3 to 6</small><ul><li>Randomised pilot for H4</li><li>Monthly hypothesis reviews</li><li>Track partner API calls by size</li></ul><div class="gate">Gate 2, month 6. Did paid generations pass the threshold?</div></div>
     <div class="phase" style="background:linear-gradient(135deg,#eb6834,#c0461a)"><h4>Scale what passes</h4><small>Months 6 to 12</small><ul><li>Scale partners or own tool</li><li>India as a licensing test market</li><li>Quarterly framework review</li></ul><div class="gate">Decision gates, not dates, set the pace</div></div>
-  </div>
+  </div></div>
   <div class="card reveal" style="margin-top:20px"><h3>Signals to monitor</h3><div class="grid g5" style="gap:10px;margin-top:10px">
     <div class="tile" style="--c:var(--p)"><div class="lbl"><b>H1</b> live partners and daily verification calls</div></div>
     <div class="tile" style="--c:var(--v)"><div class="lbl"><b>H2, H3</b> opt-in by tier and country</div></div>

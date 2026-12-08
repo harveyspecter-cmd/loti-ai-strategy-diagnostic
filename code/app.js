@@ -207,6 +207,30 @@ function gate(){const pa=+$('#sPart').value,ca=+$('#sCalls').value,ge=+$('#sGen'
   $('#decision').textContent=d;$('#decision').style.background=c+'1f';$('#decision').style.color=c}
 ['#sPart','#sCalls','#sGen','#sRun','#sTk'].forEach(s=>$(s).addEventListener('input',gate));gate();
 
+
+/* sankey */
+(function(){const fs=R.funded_share,eras=['Founded before 2022','Founded 2022 or later'],bk=['1 segment','2 to 3 segments','4 or more segments'];
+ const ec={'Founded before 2022':'#94a3b8','Founded 2022 or later':'#2a78d6'};const S=document.getElementById('sankey');const tot=fs.reduce((s,r)=>s+r.n,0);const H=360,k=H/tot,gap=10;
+ let out='';const nE={},nB={};let y=20;
+ eras.forEach(e=>{const n=fs.filter(r=>r.era===e).reduce((s,r)=>s+r.n,0);nE[e]={y,h:n*k,n,o:0};y+=n*k+gap*2});
+ y=10;eras.forEach(e=>bk.forEach(b=>{const r=fs.find(x=>x.era===e&&x.bucket===b);nB[e+b]={y,h:r.n*k,r,o:0};y+=r.n*k+gap}));
+ const fN=fs.reduce((s,r)=>s+Math.round(r.n*r.funded_share),0);const nF={Funded:{y:40,h:fN*k,o:0},'Not funded':{y:40+fN*k+40,h:(tot-fN)*k,o:0}};
+ const rib=(x0,y0,h0,x1,y1,c,op,ttl)=>{const m=(x0+x1)/2;return `<path d="M${x0} ${y0} C${m} ${y0} ${m} ${y1} ${x1} ${y1} L${x1} ${y1+h0} C${m} ${y1+h0} ${m} ${y0+h0} ${x0} ${y0+h0}Z" fill="${c}" opacity="${op}"><title>${ttl}</title></path>`};
+ eras.forEach(e=>bk.forEach(b=>{const N=nB[e+b],E=nE[e];out+=rib(170,E.y+E.o,N.h,420,N.y,ec[e],.55,`${e}, ${b}: ${N.r.n} firms`);E.o+=N.h;
+   const f=Math.round(N.r.n*N.r.funded_share),u=N.r.n-f;[[f,'Funded','#1baf7a'],[u,'Not funded','#475569']].forEach(([c,lab,col])=>{if(!c)return;const T=nF[lab];out+=rib(560,N.y+N.o,c*k,820,T.y+T.o,col,.5,`${e}, ${b}: ${c} ${lab.toLowerCase()}`);N.o+=c*k;T.o+=c*k})}));
+ eras.forEach(e=>{const E=nE[e];out+=`<rect x="150" y="${E.y}" width="20" height="${E.h}" rx="4" fill="${ec[e]}"/><text x="140" y="${E.y+E.h/2}" text-anchor="end" font-weight="700">${e.replace('Founded ','')}</text><text x="140" y="${E.y+E.h/2+16}" text-anchor="end" fill="#8391ab">${E.n} firms</text>`});
+ Object.values(nB).forEach(N=>{out+=`<rect x="420" y="${N.y}" width="140" height="${Math.max(N.h,2)}" rx="4" fill="#1a2540"/><text x="490" y="${N.y+N.h/2+4}" text-anchor="middle" font-size="11">${N.r.bucket}, ${Math.round(N.r.funded_share*100)}%</text>`});
+ Object.entries(nF).forEach(([l,T])=>{out+=`<rect x="820" y="${T.y}" width="20" height="${T.h}" rx="4" fill="${l==='Funded'?'#1baf7a':'#475569'}"/><text x="850" y="${T.y+T.h/2}" font-weight="700">${l}</text><text x="850" y="${T.y+T.h/2+16}" fill="#8391ab">${l==='Funded'?fN:tot-fN} firms</text>`});
+ S.innerHTML=out})();
+/* seesaw */
+(function(){const W=[['p',3,'H1 Kling and Seedance integrating after one POC',1],['p',2,'Make-or-buy logic says buy generation',1],['p',2,'Peers show no funding premium for young broad firms',1],['p',1,'Mid-sized partners growing fast, Kling 5x',1],['b',2,'Only Loti can generate celebrity content with consent',1],['b',2,'Largest platforms resist an outside approver',1],['b',1,'Partners may build their own licensing',1],['b',0.5,'H4 own-tool demand, no paid generations yet',1]];
+ const box=document.getElementById('weights');box.innerHTML=W.map((w,i)=>`<label><input type="checkbox" data-i="${i}" checked><span style="color:${w[0]==='p'?'#93c5fd':'#fdba74'};font-weight:800">${w[0]==='p'?'P':'B'}</span>${w[2]}<span class="wt">+${w[1]}</span></label>`).join('');
+ function up(){let p=0,b=0;box.querySelectorAll('input').forEach(c=>{const w=W[c.dataset.i];if(c.checked){w[0]==='p'?p+=w[1]:b+=w[1]}});
+  const ang=Math.max(-14,Math.min(14,(b-p)*4));document.getElementById('plank').style.transform=`rotate(${ang}deg)`;
+  document.getElementById('sP').textContent=p;document.getElementById('sB').textContent=b;
+  document.getElementById('tilt').textContent=p>b?'Evidence tips toward partnering':p<b?'Evidence tips toward building':'Evidence is balanced'}
+ box.addEventListener('change',up);setTimeout(up,600)})();
+
 /* refs */
 $('#refs').innerHTML=REFS.map(r=>`<p>${r.pre}${r.url?`<a href="${r.url}" target="_blank" rel="noopener"><i>${r.title}</i></a>`:`<i>${r.title}</i>`}${r.post}</p>`).join('');
 })();
