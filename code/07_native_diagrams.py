@@ -341,15 +341,15 @@ def fig_road():
          ("Test", "Months 3 to 6", ["Randomised pilot for H4", "Monthly hypothesis reviews", "Partner API calls by size"], "Gate 2 · did paid generations pass the threshold?"),
          ("Scale what passes", "Months 6 to 12", ["Scale partners or the own tool", "India as a licensing test market", "Quarterly framework review"], "Gates, not dates, set the pace")]
     p, w = [], 5.45
-    ah = max(need([("• " + a, 9.5) for a in acts], w - .6) for _, _, acts, _ in P)
-    gh = max(need([("◆ " + g, 9.5)], w - .6) for *_, g in P)
+    ah = max(need([("• " + a, 9) for a in acts], w - .6) for _, _, acts, _ in P) * .78
+    gh = max(need([("◆ " + g, 9)], w - .6) for *_, g in P) * 1.35
     for i, (t, m, acts, gate) in enumerate(P):
         x = i * (w - .2)
-        p.append(shape(x, 0, w, 1.3, geom="homePlate" if i == 0 else "chevron", fill=["5D7FB5", ACC, NAVY][i], line=None, adj=28000, ins=.45,
+        p.append(shape(x, 0, w, 1.15, geom="homePlate" if i == 0 else "chevron", fill=["5D7FB5", ACC, NAVY][i], line=None, adj=28000, ins=.45,
                        lines=[L(t, 10.5, "FFFFFF", True), L(m, 8.5, "E6EEF9", italic=True)]))
-        p.append(tile(x + .1, 1.5, w - .6, [("• " + a, 9.5, INK, False, False, "left") for a in acts], h=ah, fill=TILE, line=EDGE, adj=10000)[0])
-        p.append(tile(x + .1, 1.65 + ah, w - .6, [("◆ " + gate, 9.5, NAVY, True)], h=gh, fill=SKY, line=None, adj=25000)[0])
-    return group(16, 1.75 + ah + gh, p)
+        p.append(shape(x + .1, 1.3, w - .6, ah, fill=TILE, line=EDGE, adj=10000, lines=[L("• " + a, 9, INK, align="left") for a in acts]))
+        p.append(tile(x + .1, 1.42 + ah, w - .6, [("◆ " + gate, 9, NAVY, True)], h=gh, fill=SKY, line=None, adj=25000)[0])
+    return group(16, 1.5 + ah + gh, p)
 
 
 def fig_balance():
