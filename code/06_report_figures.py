@@ -84,10 +84,11 @@ def ch_breakeven():
     for (k, d), c in zip(be.groupby("fixed_cost", sort=False), [C_L, C_M, C_N]):
         ax.plot(d.price_usd / 1000, d.clients_needed, "-o", color=c, lw=2, ms=4, label=f"${d.fixed_cost_usd.iloc[0]/1e6:.0f}M fixed cost")
         v = d[d.price_usd == 48000].clients_needed.iloc[0]
-        ax.annotate(f"{v:.0f}", (48, v), xytext=(6, 4), textcoords="offset points", fontweight="bold", color=c)
-    ax.axvline(48, ls="--", color=GREY and "#7F8BA0", lw=1); ax.text(48.8, 480, "Vermillio price, $48K", fontsize=9, color="#333A4D")
+        ax.annotate(f"{v:.0f} clients", (48, v), xytext=(-62, {168: -14, 210: 2, 252: 12}[round(v)]), textcoords="offset points", fontweight="bold", color=c, fontsize=9,
+                    bbox=dict(boxstyle="round,pad=.2", fc="white", ec="none"))
+    ax.axvline(48, ls="--", color="#7F8BA0", lw=1); ax.text(49, 470, "Vermillio price, $48K", fontsize=9, color="#333A4D")
     ax.set_xlabel("annual price per client, $K"); ax.set_ylabel("paying clients to break even")
-    ax.legend(frameon=False, fontsize=9); ax.set_title("At a $48K price Loti needs about 170 to 250 clients", loc="left")
+    ax.legend(frameon=False, fontsize=9, loc="upper right"); ax.set_ylim(0, 560); ax.set_title("At a $48K price Loti needs about 170 to 250 clients", loc="left")
     return png(fig)
 
 
@@ -95,10 +96,11 @@ def ch_headcount():
     h = pd.DataFrame(M["internal"]["headcount"]); h["date"] = pd.to_datetime(h.date)
     fig, ax = plt.subplots(figsize=(8, 3))
     ax.fill_between(h.date, h.employees, color=C_L, alpha=.35); ax.plot(h.date, h.employees, "-o", color=C_N, ms=4)
-    for d, l in [("2026-04-30", "Interchange launch"), ("2026-11-20", "Consumer app")]:
-        ax.axvline(pd.Timestamp(d), ls="--", color="#7F8BA0", lw=1); ax.text(pd.Timestamp(d), 60, l, ha="right", fontsize=8.5)
-    for _, r in h.iloc[[0, 1, 2, -1]].iterrows(): ax.text(r.date, r.employees + 2.5, str(r.employees), ha="center", fontweight="bold", color=C_N)
-    ax.set_ylim(0, 66); ax.set_ylabel("employees")
+    for d, l, dy in [("2026-04-30", "Interchange launch", 18), ("2026-11-20", "Consumer app", 8)]:
+        ax.axvline(pd.Timestamp(d), ls="--", color="#7F8BA0", lw=1); ax.text(pd.Timestamp(d) - pd.Timedelta(days=12), dy, l, ha="right", fontsize=9, color="#333A4D",
+                                                                            bbox=dict(boxstyle="round,pad=.25", fc="white", ec="#C5D3E8"))
+    for (_, r), dx in zip(h.iloc[[0, 1, 2, -1]].iterrows(), [0, 0, -40, 25]): ax.text(r.date + pd.Timedelta(days=dx), r.employees + 2.5, str(r.employees), ha="center", fontweight="bold", color=C_N)
+    ax.set_ylim(0, 68); ax.set_xlim(pd.Timestamp("2024-02-01"), pd.Timestamp("2027-01-15")); ax.set_ylabel("employees")
     ax.set_title("The team doubled by 2026, then shrank as two products launched", loc="left")
     return png(fig)
 
@@ -146,7 +148,7 @@ def ch_scatter():
         d = sc[sc.genai == g]; ax.scatter(d.scope + rng.uniform(-.15, .15, len(d)), d.lfund, color=c, alpha=.6, s=16, label=l)
         z = np.polyfit(d.scope, d.lfund, 1); xs = np.linspace(1, 8, 10); ax.plot(xs, np.polyval(z, xs), color=c, lw=2.2)
     ax.set_xlabel("scope, number of Tracxn business segments"); ax.set_ylabel("log(1 + funding $)")
-    ax.legend(frameon=False, fontsize=9); ax.set_title("Funding rises with breadth for older firms, much less for young ones", loc="left")
+    ax.legend(frameon=True, fontsize=9, loc="upper left", facecolor="white", edgecolor="#C5D3E8"); ax.set_ylim(-1, 23); ax.set_title("Funding rises with breadth for older firms, much less for young ones", loc="left")
     return png(fig)
 
 
