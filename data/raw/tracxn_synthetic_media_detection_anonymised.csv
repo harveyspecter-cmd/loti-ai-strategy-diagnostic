@@ -1,0 +1,188 @@
+firm_id,total_funding,country,founded,stage,employees,revenue_est,scope_segments,primary_segment
+1,232M,US,2011,Series D,376,127M,2,Audio Deep
+2,1.55M,India,2014,Seed,391,17.6M,7,Finance
+3,14.2M,India,2006,Series A,811,50.8M,4,Multi Fact
+4,11.2M,India,2005,Series B,1436,17.5M,4,KYC
+5,37.2M,US,2014,Series B,48,16.7M,4,Photo Veri
+6,52.4M,US,2018,Series A,94,30.6M,3,Deepfake D
+7,435M,India,2008,Series D,1042,83.8M,5,Insurance
+8,297M,US,2015,Series C,696,194M,7,API Based
+9,13.5M,US,2023,ACQ,119,-,2,AI Content
+10,25M,US,2019,Series B,35,-,6,Speech
+11,7.1M,US,2015,Series A,94,-,4,Plagiarism
+12,63M,US,2004,Series A,33,-,1,AI Content
+13,47M,US,2013,Series C,63,34.8M,8,Facial Bio
+14,46.5M,US,2014,Series B,252,76.2M,5,Multi Fact
+15,17.5M,US,2022,Series A,48,22.1M,1,Deepfake D
+16,-,US,2020,FR,19,6.28M,4,Deepfake D
+17,32.1M,UK,2007,Series A,61,7.77M,2,Face Liven
+18,-,US,2013,FR,14,20.7M,7,Facial Bio
+19,1M,India,2024,Seed,9,4.75K,5,Deepfake D
+20,20M,UK,2016,Series A,163,-,6,Onboarding
+21,5.66M,US,2021,Series A,6,-,2,AI Content
+22,600K,US,2024,Seed,43,3.13K,3,Deepfake D
+23,4.24M,US,2018,Seed,11,-,7,Document V
+24,-,India,2024,UF,60,82.7K,2,Deepfake D
+25,-,Russia,2017,FR,70,-,8,Anti Fraud
+26,144K,India,2016,Series A,57,6.57M,6,Banking
+27,-,India,2004,FR,2913,168M,6,Facial Rec
+28,38.8M,China,2017,Series B,22,-,5,Multi Fact
+29,-,,2019,UF,11,-,3,Facial Rec
+30,1.4M,Netherlands,2020,Seed,13,-,3,Deepfake D
+31,-,Switzerland,2025,Seed,18,-,1,Deepfake D
+32,-,,2023,UF,-,-,1,AI Content
+33,-,United Arab Emirates,2023,UF,1,-,2,Copywritin
+34,-,,2019,Seed,3,-,1,Deepfake D
+35,335K,India,2021,Seed,3,30.6K,4,Face Liven
+36,-,Canada,2022,UF,23,-,3,Content Op
+37,-,India,2026,UF,13,-,4,Integrated
+38,-,US,2022,UF,13,-,1,Face Liven
+39,-,,2024,UF,-,-,5,AI Content
+40,-,UK,2019,FR,104,-,6,Onboarding
+41,-,US,2025,FR,24,8.05M,7,Behavioral
+42,267K,India,2021,Seed,5,58.2K,5,Deepfake D
+43,4.1M,Mexico,2022,Seed,23,-,4,Multi-moda
+44,125K,India,2024,Seed,12,0,3,AI Content
+45,-,Bosnia And Herzegovina,2018,UF,3,-,4,Middleware
+46,-,India,2024,UF,-,-,3,Deepfake D
+47,-,Norway,2019,Seed,16,-,2,AI Content
+48,26.5K,India,2025,Seed,6,-,1,Deepfake D
+49,-,India,2025,UF,2,-,1,Deepfake D
+50,-,India,2019,UF,28,-,2,Multi-moda
+51,-,India,2020,UF,2,50.8M,6,Multi Fact
+52,-,Canada,2008,UF,16,-,7,Multi Fact
+53,-,US,2019,UF,4,619K,4,Multi Fact
+54,-,US,2020,FR,1 - 10,-,3,Tech Enabl
+55,-,Switzerland,2017,FR,2,-,5,AML
+56,-,India,2025,UF,3,-,1,Deepfake D
+57,-,Canada,2022,UF,5,-,2,AI Content
+58,-,US,2023,UF,42,20.1M,2,AI Content
+59,14.6K,India,2017,Seed,3,106K,1,AI Content
+60,1.35M,Estonia,2019,Seed,11 - 50,2.41M,4,Multi-moda
+61,-,India,2001,FR,32,1.59M,4,Finger Pri
+62,-,Slovenia,2016,UF,7,-,4,Multi Fact
+63,-,,2023,UF,-,-,1,AI Content
+64,-,US,2026,UF,13,-,2,Deepfake D
+65,-,India,2023,UF,33,-,2,Enterprise
+66,-,US,2018,UF,2,-,1,Face Liven
+67,-,Switzerland,2023,FR,2,-,4,Tech Enabl
+68,-,Kosovo,2020,ACQ,1,-,2,Writing As
+69,-,India,2024,UF,-,205K,4,Cybersecur
+70,-,France,-,FR,-,-,2,Analytics
+71,-,,2023,UF,-,-,5,Facial Bio
+72,-,US,2019,UF,-,-,2,Deepfake D
+73,-,,2023,UF,-,-,1,AI Content
+74,-,India,2024,UF,-,50.6K,7,Cybersecur
+75,-,,2019,UF,-,-,2,Photo Veri
+76,-,US,2023,UF,-,-,1,AI Content
+77,-,US,2014,UF,-,-,2,Face Liven
+78,-,US,2019,UF,-,-,4,Multi Fact
+79,-,US,2023,UF,-,-,1,AI Content
+80,-,Singapore,2023,UF,-,-,3,Photo Veri
+81,-,Bulgaria,2014,UF,-,-,2,Photo Veri
+82,-,,2023,UF,-,-,2,AI Content
+83,-,United Arab Emirates,-,UF,-,-,2,Applicatio
+84,-,Turkey,-,UF,-,-,1,AI Content
+85,-,Ireland,2019,UF,-,-,3,Content Ve
+86,-,US,2017,UF,19,5.71M,2,Global
+87,-,,2025,UF,4,-,2,Audio Surv
+88,-,India,2023,UF,3,-,2,Deepfake D
+89,-,Australia,2018,FR,2,-,6,Multi-moda
+90,-,,1992,UF,358,-,1,Face Liven
+91,95.8K,US,2023,Seed,1,-,2,AI Content
+92,-,,2025,UF,8,-,1,AI Content
+93,-,Greece,2016,Seed,3,-,1,AI Content
+94,-,,2023,UF,82,-,1,Face Liven
+95,-,US,2021,Seed,4,-,3,Child Sexu
+96,-,India,2014,UF,42,-,1,AI Content
+97,-,US,2024,UF,35,15.1M,4,Deepfake D
+98,-,US,2026,UF,4,1.87M,2,Social Med
+99,-,South Korea,2025,Seed,5,-,2,Deepfake D
+100,1.2M,UK,2022,Seed,28,-,5,Facial Bio
+101,-,,2023,UF,13,-,2,Writing As
+102,-,US,2022,UF,13,-,4,Face Recog
+103,-,Singapore,2009,FR,-,-,5,Multi-moda
+104,-,US,2013,UF,2,738K,3,Multi Fact
+105,-,Austria,1993,Deadpooled,13,-,5,Customer I
+106,-,Canada,2023,UF,4,-,2,Tech Enabl
+107,-,Spain,2024,UF,7,-,1,AI Content
+108,-,France,2014,FR,1,-,5,Multi Fact
+109,-,India,2024,UF,14,0,2,Facial Bio
+110,-,US,2024,UF,5,-,3,Robotic Pr
+111,-,US,2023,UF,4,1.86M,2,Tech Enabl
+112,-,Israel,2024,UF,3,-,2,Deepfake D
+113,-,,2025,UF,4,-,1,Deepfake D
+114,-,Estonia,2020,UF,1,-74.5K,8,Multi Fact
+115,-,,2024,UF,3,-,1,Face Liven
+116,-,UK,2026,UF,3,-,1,Face Liven
+117,-,France,-,UF,-,-,2,Deepfake D
+118,-,,2026,UF,2,-,1,AI Content
+119,-,US,2026,UF,2,-,1,AI Content
+120,-,India,2019,UF,-,-,1,AI Content
+121,-,,2025,UF,-,-,2,Photo Veri
+122,-,US,2023,UF,-,-,1,AI Content
+123,-,,-,UF,-,-,1,AI Content
+124,-,US,2025,UF,-,-,1,Face Liven
+125,-,,-,UF,-,-,1,Face Liven
+126,-,,-,UF,-,-,1,AI Content
+127,-,US,2023,UF,-,-,2,Audio Deep
+128,-,,2008,UF,-,-,2,Photo Veri
+129,-,,-,UF,-,-,1,AI Content
+130,-,,-,UF,-,-,1,AI Content
+131,-,,2023,UF,-,-,2,Deepfake D
+132,-,,2025,UF,-,-,1,Audio Deep
+133,-,Spain,2023,UF,-,-,1,Face Liven
+134,-,US,2023,UF,-,-,3,Tech Enabl
+135,-,US,2023,UF,-,-,2,Deepfake D
+136,-,Spain,2019,UF,1 - 10,-,4,Multi Fact
+137,-,Bangladesh,2025,UF,-,-,1,AI Content
+138,-,,2023,UF,-,-,3,Plagiarism
+139,-,,2025,UF,-,-,1,AI Content
+140,-,,2019,UF,-,-,4,Facial Bio
+141,-,UK,2023,UF,-,-,2,Deepfake D
+142,-,India,-,UF,-,-,4,Deepfake
+143,-,,-,UF,-,-,2,Photo Veri
+144,-,,-,UF,-,-,1,Audio Deep
+145,-,,-,UF,-,-,1,AI Content
+146,-,India,-,UF,2,-,1,Face Liven
+147,-,,-,UF,-,-,1,Audio Deep
+148,-,,-,UF,-,-,1,Face Liven
+149,-,,-,UF,-,-,1,AI Content
+150,-,,-,UF,-,-,2,Photo Veri
+151,-,UK,2024,UF,-,-,2,Tech Enabl
+152,-,US,2022,UF,-,-,2,Applicatio
+153,-,Japan,2013,UF,-,-,1,Face Liven
+154,-,India,2020,UF,-,-,2,Banking So
+155,-,Canada,2013,UF,-,-,4,Multi Fact
+156,-,,-,UF,-,-,1,AI Content
+157,-,,2020,UF,-,-,4,Facial Rec
+158,-,US,2021,UF,-,-,7,Multi Fact
+159,-,US,2021,UF,-,-,2,AI Content
+160,-,US,-,UF,-,-,1,AI Content
+161,-,,-,UF,-,-,1,Face Liven
+162,-,US,2024,UF,-,-,1,AI Content
+163,-,US,-,UF,-,-,1,Face Liven
+164,-,,2020,Deadpooled,-,-,4,Multi Fact
+165,-,US,2023,Deadpooled,-,-,2,Photo Veri
+166,-,India,2022,Deadpooled,-,-,3,Multi Fact
+167,-,India,2020,Deadpooled,1 - 10,-,2,Tech Enabl
+168,-,UK,2020,Deadpooled,-,-,4,Fraud
+169,-,,2016,Deadpooled,-,-,7,Multi Fact
+170,-,,2023,Deadpooled,-,-,3,Plagiarism
+171,-,,2019,Deadpooled,-,-,4,Multi Fact
+172,-,,2019,Deadpooled,-,-,4,Face Liven
+173,-,US,-,Seed,-,-,1,Deepfake D
+174,-,,2025,FR,4,-,1,AI Content
+175,-,UK,2026,UF,1,-,1,Face Liven
+176,-,,2026,UF,1,-,1,Audio Deep
+177,-,,2026,UF,1,-,2,Photo Veri
+178,-,US,2025,UF,2,-,1,Face Liven
+179,-,,2026,UF,1,-,2,Photo Veri
+180,-,Nigeria,2025,UF,1,-,1,Deepfake D
+181,-,,2026,UF,1,-,1,Deepfake D
+182,-,,-,UF,1,-,2,Photo Veri
+183,-,US,2026,UF,1,-,2,Photo Veri
+184,-,Australia,2020,Deadpooled,-,-,3,Deepfake D
+185,-,South Korea,2014,Deadpooled,-,-,3,Face Liven
+186,-,US,2021,Deadpooled,1 - 10,-,4,Multi Fact
+187,-,US,2014,Deadpooled,1,-,7,End of lis

@@ -1,0 +1,6 @@
+id,hypothesis,evidence_for,evidence_against,verdict,evidence_strength_0_4,decision_weight_0_4
+H1,Partners lift licensing volume,"Two partners integrating after one POC, Kling ARR about $500M","Largest platforms resist, ByteDance building own licensing",Partly supported,3,4
+H2,Tier predicts opt-in,Founder sees Tier B and Indian talent licensing,"No opt-in data, one source",Plausible untested,1.5,3
+H3,Tenure lifts opt-in,"Protection built celebrity trust, agencies route clients",No tenure data,Plausible untested,1.5,2
+H4,Own tool earns paying users,Only Loti can generate with consent,"No paid generations, Kling serves 30000 enterprise users",Weak risky,1,3.6
+H5,Parallel bets keep quality,"99 percent fixed costs, 95 percent takedown success","Headcount fell in 2026, funds a 7 of 10 constraint",Mixed,1.85,2.8

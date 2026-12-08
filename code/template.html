@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner or Build? Loti AI strategy diagnostic</title>
+<meta name="description" content="Interactive research page by Sushant Gaurav, FSTDDM, IIM Ahmedabad. Should Loti AI partner with GenAI platforms or build its own licensed ecosystem? Every dataset, calculation and model is open.">
+<style>
+:root{
+  --ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+  --navy:#0b1220;--navy2:#111a2e;
+  --p:#2a78d6;--p-soft:#e8f1fc;--b:#eb6834;--b-soft:#fdeee7;--r-:#1baf7a;--r-soft:#e3f6ef;
+  --v:#7c5cff;--v-soft:#efebff;--warn:#eda100;--warn-soft:#fdf4dd;--bad:#e34948;--bad-soft:#fdecec;--good:#1baf7a;
+  --rad:16px;--shadow:0 1px 2px rgba(15,23,42,.06),0 10px 30px rgba(15,23,42,.07);
+  --font:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--p)}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--p),var(--r-),var(--b));z-index:60}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:56px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top .brand{color:#fff;font-weight:700;white-space:nowrap;font-size:14px;text-decoration:none}
+nav.top a.ch{color:#94a3b8;text-decoration:none;font-size:13px;white-space:nowrap;padding:6px 10px;border-radius:999px;transition:.2s}
+nav.top a.ch:hover,nav.top a.ch.on{color:#fff;background:rgba(255,255,255,.1)}
+/* hero */
+.hero{position:relative;background:radial-gradient(1100px 520px at 10% -10%,rgba(42,120,214,.42),transparent 60%),radial-gradient(900px 520px at 100% 0%,rgba(235,104,52,.32),transparent 60%),radial-gradient(700px 400px at 50% 120%,rgba(27,175,122,.25),transparent 60%),var(--navy);color:#fff;padding:76px 0 60px;overflow:hidden}
+.hero canvas#net{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fbbf24}
+.hero h1{font-size:clamp(42px,6.4vw,80px);margin:14px 0 12px;letter-spacing:-.01em}
+.hero h1 .pa{color:#93c5fd}.hero h1 .bu{color:#fdba74}
+.hero p.lead{font-size:clamp(17px,2vw,21px);color:#cbd5e1;max-width:800px;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.lens{border-radius:var(--rad);padding:22px 24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:transform .3s,background .3s}
+.lens:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.lens .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lens.pa .tag{color:#93c5fd}.lens.bu .tag{color:#fdba74}
+.lens .verdict{font-family:var(--serif);font-size:26px;margin:6px 0 12px}
+.lens ul{margin:0;padding-left:18px;color:#cbd5e1;font-size:14.5px}
+.counters{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.counter{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.big{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.1}
+.small{font-size:12.5px;color:#94a3b8;line-height:1.35;margin-top:4px}
+.team{margin-top:26px;font-size:14px;color:#cbd5e1}
+.cue{display:inline-flex;gap:8px;align-items:center;margin-top:22px;color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:999px;transition:.2s}
+.cue:hover{background:rgba(255,255,255,.1)}
+.cue span{display:inline-block;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+/* chapters */
+section.ch{padding:72px 0;border-bottom:1px solid var(--line)}
+section.alt{background:#fff}
+.chead{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chead .num{flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--p),var(--v));color:#fff;font-family:var(--serif);font-size:26px;font-weight:700;display:grid;place-items:center;box-shadow:var(--shadow)}
+.chead h2{font-size:clamp(26px,3.2vw,38px);margin:6px 0 8px}
+.chead .sub{color:var(--ink2);max-width:860px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.pill.p{background:var(--p-soft);color:var(--p)}.pill.b{background:var(--b-soft);color:var(--b)}.pill.r{background:var(--r-soft);color:#11875d}.pill.v{background:var(--v-soft);color:var(--v)}.pill.w{background:var(--warn-soft);color:#a26f00}.pill.x{background:var(--bad-soft);color:var(--bad)}
+.grid{display:grid;gap:20px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g64{grid-template-columns:1.5fr 1fr}.g46{grid-template-columns:1fr 1.5fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin-bottom:4px}
+.card .cap{font-size:13px;color:var(--muted);margin-top:8px}
+.chart{position:relative;height:300px;margin-top:10px}
+.chart.tall{height:380px}.chart.short{height:230px}
+.note{font-size:13.5px;color:var(--ink2);background:var(--bg);border-left:3px solid var(--p);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:12px}
+.note.b{border-color:var(--b)}.note.r{border-color:var(--r-)}.note.w{border-color:var(--warn)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* kpi tiles */
+.tile{border-radius:16px;padding:18px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,var(--p))}
+.tile .big{color:var(--c,var(--p))}
+.tile .lbl{font-size:13px;color:var(--ink2);margin-top:6px}
+.tile .src{font-size:11.5px;color:var(--muted);margin-top:6px}
+/* timeline */
+.tl{position:relative;padding:8px 0 4px}
+.lane{display:grid;grid-template-columns:110px 1fr;align-items:center;margin:34px 0}
+.lane .ln{font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;text-align:center}
+.track{position:relative;height:64px}
+.track::before{content:"";position:absolute;left:0;right:0;top:31px;height:3px;border-radius:3px;background:var(--lc);opacity:.35}
+.ev{position:absolute;top:22px;transform:translateX(-50%);text-align:center;width:130px}
+.ev .dot{width:18px;height:18px;margin:0 auto;transform:rotate(45deg);border-radius:4px;background:var(--lc);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--lc);transition:transform .25s}
+.ev:hover .dot{transform:rotate(45deg) scale(1.3)}
+.ev .t{font-size:11.5px;font-weight:600;line-height:1.2;position:absolute;left:0;right:0}
+.ev .d{font-size:10.5px;color:var(--muted)}
+.ev.up .t{bottom:30px}.ev.dn .t{top:28px}
+.years{display:grid;grid-template-columns:110px 1fr}
+.years .ys{position:relative;height:20px;border-top:1px solid var(--line)}
+.years .ys span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);top:4px}
+/* versus */
+.vs{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch}
+.side{border-radius:18px;padding:22px;border:1.5px solid}
+.side.pa{background:linear-gradient(180deg,var(--p-soft),#fff);border-color:#b7d3f5}
+.side.bu{background:linear-gradient(180deg,var(--b-soft),#fff);border-color:#f6c6b0}
+.side h3{display:flex;gap:10px;align-items:center}
+.side .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px}
+.side.pa .ic{background:var(--p)}.side.bu .ic{background:var(--b)}
+.pm{list-style:none;padding:0;margin:14px 0 0}
+.pm li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.pm li b{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff}
+.pm li.plus b{background:var(--good)}.pm li.minus b{background:var(--bad)}
+.vsmid{display:grid;place-items:center}
+.vsmid span{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--muted);box-shadow:var(--shadow)}
+.evid{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:13.5px}
+.side.pa .evid{background:#d9f1e6;color:#0f6b49}.side.bu .evid{background:#fde1e1;color:#a12b2a}
+.keep{margin-top:16px;border-radius:14px;padding:14px 18px;background:var(--navy);color:#e2e8f0;display:flex;gap:12px;align-items:center}
+/* gauges */
+.gauge{text-align:center}
+.gauge svg{width:150px;height:96px}
+.gauge .gv{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:-34px}
+.gauge .gl{font-size:13px;color:var(--ink2);margin-top:10px}
+/* method strip */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{position:relative;border-radius:16px;padding:18px 16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--v);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.step h4{margin:6px 0 4px;font-size:15px}
+.step p{margin:0;font-size:13.5px;color:var(--ink2)}
+.formula{font-family:var(--serif);font-size:clamp(17px,2.1vw,24px);text-align:center;padding:18px;border-radius:16px;background:var(--navy);color:#fff;margin:18px 0}
+.formula b{color:#fbbf24}.formula i{color:#93c5fd;font-style:normal}.formula u{color:#fdba74;text-decoration:none}
+/* hypothesis cards */
+.hcards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.hc{border-radius:18px;padding:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .25s}
+.hc:hover{transform:translateY(-5px)}
+.hc .hid{display:flex;justify-content:space-between;align-items:center}
+.hc .hid b{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
+.hc h4{margin:0;font-size:15.5px;line-height:1.3}
+.hc .xyz{font-size:12.5px;color:var(--ink2);display:grid;gap:4px}
+.hc .xyz span{display:block;padding:5px 8px;border-radius:8px;background:var(--bg)}
+.hc .xyz em{font-style:normal;font-weight:700;color:var(--muted);margin-right:4px}
+.hc .verd{margin-top:auto;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;text-align:center}
+/* tables */
+.tblwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.8px}
+.tbl th{background:#f1f5f9;text-align:left;padding:10px 12px;font-weight:700;color:var(--ink2);position:sticky;top:0;white-space:nowrap}
+.tbl td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:hover td{background:#f8fafc}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.sig{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11.5px;font-weight:700}
+.sig.y{background:#d9f1e6;color:#0f6b49}.sig.n{background:#eef2f6;color:#64748b}.sig.m{background:var(--warn-soft);color:#a26f00}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+/* controls */
+.ctrls{display:grid;gap:14px;margin-top:8px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.ctrl label output{font-family:ui-monospace,Menlo,monospace;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--p)}
+select,button.tab{font:inherit;font-size:13.5px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.out div{border-radius:12px;background:var(--bg);padding:10px 12px}
+.out b{display:block;font-family:var(--serif);font-size:24px}
+.out span{font-size:12px;color:var(--muted)}
+/* funnel */
+.funnel{display:grid;gap:8px}
+.fbar{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-weight:600;font-size:14px;transition:width 1.2s cubic-bezier(.2,.8,.2,1);width:0}
+.fbar small{font-weight:500;opacity:.9}
+/* flow */
+.flow{display:grid;grid-template-columns:1.1fr 60px 1fr 60px 1fr;align-items:center;gap:0}
+.srcs{display:grid;gap:8px}
+.srcs div{border-radius:12px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);font-size:13px}
+.srcs div b{display:block;font-size:13.5px}
+.srcs div small{color:var(--muted)}
+.arrow{height:3px;background:linear-gradient(90deg,var(--line),var(--p));position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:10px solid var(--p)}
+.hub{border-radius:18px;padding:20px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.hub b{font-family:var(--serif);font-size:19px;display:block}
+.hub small{opacity:.85}
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.cyc{border-radius:14px;padding:14px;background:#fff;border:1px solid var(--line);text-align:center;position:relative}
+.cyc:not(:last-child)::after{content:"\2192";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--p);font-weight:800}
+.cyc b{display:block;font-size:15px}.cyc small{color:var(--muted)}
+/* roadmap */
+.road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phase{border-radius:18px;padding:18px;color:#fff;position:relative;box-shadow:var(--shadow)}
+.phase h4{margin:0 0 4px;font-size:17px}
+.phase small{opacity:.85}
+.phase ul{margin:10px 0 0;padding-left:18px;font-size:13.5px}
+.gate{margin-top:12px;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px;font-size:12.5px}
+/* verdict */
+.verdict-big{border-radius:22px;padding:28px;background:linear-gradient(135deg,var(--navy),#1b2a4a);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.verdict-big h3{font-size:clamp(24px,3vw,34px)}
+.verdict-big p{color:#cbd5e1}
+.meter{height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1);width:0}
+.gatebox{border-radius:16px;padding:16px;background:#fff;border:1px solid var(--line)}
+.lamp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.lamp i{width:14px;height:14px;border-radius:50%;flex:0 0 14px}
+.decision{margin-top:12px;padding:14px;border-radius:14px;font-weight:700;text-align:center;font-size:16px}
+/* footer */
+footer{background:var(--navy);color:#cbd5e1;padding:60px 0}
+footer h3{color:#fff;font-size:24px;margin-bottom:14px}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.dl a{display:block;border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;transition:.2s}
+.dl a:hover{background:rgba(255,255,255,.1)}
+.dl a small{display:block;color:#94a3b8;font-weight:400;font-size:12.5px}
+.refs p{font-size:13.5px;margin:6px 0 6px 28px;text-indent:-28px}
+.refs a{color:#93c5fd}
+footer code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+pre.run{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px}
+@media (max-width:980px){.g2,.g3,.g4,.g5,.g64,.g46,.split,.hcards,.steps,.road,.verdict-big,.dl,.cycle{grid-template-columns:1fr}.counters{grid-template-columns:repeat(2,1fr)}.vs{grid-template-columns:1fr}.vsmid{padding:8px}.flow{grid-template-columns:1fr}.arrow{height:30px;width:3px;margin:0 auto}.arrow::after{display:none}.lane{grid-template-columns:80px 1fr}.years{grid-template-columns:80px 1fr}.ev{width:90px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero" id="top">
+  <canvas id="net"></canvas>
+  <div class="wrap">
+    <div class="kicker">IIM Ahmedabad &middot; FSTDDM &middot; BPGP 2025-27 &middot; Individual assignment</div>
+    <h1><span class="pa">Partner</span> or <span class="bu">build</span>?</h1>
+    <p class="lead">Loti AI protects celebrity likeness online and now licenses it to generative AI. Its critical challenge is where that licensing business should live. This page turns the founder interview, open data and a regression on 187 peer firms into one hypothesis-driven answer, with every number, model and calculation open for you to test.</p>
+    <div class="split">
+      <div class="lens pa"><div class="tag">Option A &middot; partner</div><div class="verdict">Embed as the approval layer inside GenAI platforms</div>
+        <ul><li>Fast reach at low build cost</li><li>Kling and Seedance already integrating</li><li>Largest platforms resist an outside approver</li></ul></div>
+      <div class="lens bu"><div class="tag">Option B &middot; build</div><div class="verdict">Own licensed GenAI ecosystem on Interchange</div>
+        <ul><li>Full control, sole consented source</li><li>No paid generations yet</li><li>Competes with far larger tools</li></ul></div>
+    </div>
+    <div class="counters">
+      <div class="counter"><div class="big" data-count="23" data-pre="$" data-suf="M">0</div><div class="small">raised from investors, plus $1M self-funded</div></div>
+      <div class="counter"><div class="big" data-count="100" data-suf="M+">0</div><div class="small">images and videos scanned a day</div></div>
+      <div class="counter"><div class="big" data-count="95" data-suf="%">0</div><div class="small">takedowns succeed within 17 hours</div></div>
+      <div class="counter"><div class="big" data-count="187">0</div><div class="small">peer firms in the external regression</div></div>
+      <div class="counter"><div class="big" data-count="5">0</div><div class="small">hypotheses tested with moderators</div></div>
+      <div class="counter"><div class="big" data-count="8">0</div><div class="small">models run, all coefficients below</div></div>
+    </div>
+    <div class="team"><b>Sushant Gaurav</b> &middot; Roll No. BPGPE202500261 &middot; Fundamental Strategic Tradeoffs and Data-Driven Decision Making &middot; Prof. Bibek Bhattacharya &middot; Interviewee Hirak Chhatbar, Co-founder and CTO, Loti AI &middot; <a href="https://github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic" style="color:#93c5fd">github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic</a></div>
+    <a class="cue" href="#c1">Start the analysis <span>&darr;</span></a>
+  </div>
+</header>
+
+<nav class="top" aria-label="Chapters"><div class="wrap">
+  <a class="brand" href="#top">Loti AI &middot; partner or build</a>
+  <a class="ch" href="#c1">1 Company</a><a class="ch" href="#c2">2 Dilemma</a><a class="ch" href="#c3">3 Framework</a>
+  <a class="ch" href="#c4">4 Internal tests</a><a class="ch" href="#c5">5 Regression</a><a class="ch" href="#c6">6 Open data</a>
+  <a class="ch" href="#c7">7 Data system</a><a class="ch" href="#c8">8 Recommendation</a><a class="ch" href="#data">Data</a>
+</div></nav>
+
+<!-- 1 -->
+<section class="ch alt" id="c1"><div class="wrap">
+  <div class="chead reveal"><div class="num">1</div><div><span class="pill p">MSME profile</span><h2>A four year old likeness protection firm with SME scale</h2><div class="sub">Founded in 2022 by Luke Arrigoni (CEO), Rebekah Arrigoni and Hirak Chhatbar (CTO). Watchtower scans the web with face recognition and 27 other models and files takedowns automatically. Clients arrive mostly through WME and CAA. About 99 percent of costs are fixed scanning costs.</div></div></div>
+  <div class="grid g4 reveal" id="tiles"></div>
+  <div class="card reveal" style="margin-top:20px"><h3>From a consumer tool to celebrities, then to licensing</h3><div class="cap">Funding, partnerships and products, 2022 to 2026. Hover a marker for detail.</div><div class="tl" id="timeline"></div></div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card reveal"><h3>Funding raised</h3><div class="chart short"><canvas id="cFund"></canvas></div><div class="cap">Los Angeles Times (2024), Biometric Update (2024), Variety (2025)</div></div>
+    <div class="card reveal"><h3>Headcount</h3><div class="chart short"><canvas id="cHead"></canvas></div><div class="cap" id="headCap"></div></div>
+    <div class="card reveal"><h3>Revenue estimates disagree</h3><div class="chart short"><canvas id="cRev"></canvas></div><div class="cap">Third-party estimates only. Loti does not publish revenue, so the range, not a point, is used.</div></div>
+  </div>
+</div></section>
+
+<!-- 2 -->
+<section class="ch" id="c2"><div class="wrap">
+  <div class="chead reveal"><div class="num">2</div><div><span class="pill b">Strategic dilemma</span><h2>Partnering buys reach, building buys control</h2><div class="sub">A make-or-buy choice in the Rumelt sense of a critical challenge. Kling and Seedance integrating after one proof of concept is early evidence for partnering. OpenAI shutting its Sora app in March 2026 shows how unstable large partners can be.</div></div></div>
+  <div class="vs reveal">
+    <div class="side pa"><h3><span class="ic">&#8734;</span>Partner with GenAI platforms</h3>
+      <ul class="pm"><li class="plus"><b>+</b>Reach through Kling, Seedance and others</li><li class="plus"><b>+</b>Low build cost for a team of about 41 to 51</li><li class="minus"><b>&minus;</b>Largest platforms resist an outside approver</li><li class="minus"><b>&minus;</b>Partners may build their own licensing</li></ul>
+      <div class="evid"><b>Evidence</b> &middot; two partners integrating after one POC</div></div>
+    <div class="vsmid"><span>vs</span></div>
+    <div class="side bu"><h3><span class="ic">&#9638;</span>Build Loti's own GenAI ecosystem</h3>
+      <ul class="pm"><li class="plus"><b>+</b>Full control of pricing and experience</li><li class="plus"><b>+</b>Sole legal source of consented likeness</li><li class="minus"><b>&minus;</b>Must build tools and win advertisers</li><li class="minus"><b>&minus;</b>Competes with Kling, Veo and other giants</li></ul>
+      <div class="evid"><b>Evidence</b> &middot; no paid generations yet</div></div>
+  </div>
+  <div class="keep reveal">&#128737; Either way Loti keeps its unique asset, the consent and rights layer, in-house.</div>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card reveal gauge"><div id="g1"></div><div class="gl">Funds as a constraint, founder rating out of 10</div></div>
+    <div class="card reveal gauge"><div id="g2"></div><div class="gl">Decisions made with data today</div></div>
+    <div class="card reveal gauge"><div id="g3"></div><div class="gl">Share of costs that are fixed</div></div>
+    <div class="card reveal gauge"><div id="g4"></div><div class="gl">Engineers per quick POC, the scarce input</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card reveal"><h3>Constraints</h3><p style="font-size:14.5px;margin:6px 0 0">Funds rate 7 out of 10. Scanning is a fixed cost, so engineer time is the scarce input. Top-tier stars want protection rather than licensing, and large social platforms profit from engagement and resist takedowns.</p></div>
+    <div class="card reveal"><h3>How decisions are made</h3><p style="font-size:14.5px;margin:6px 0 0">About 70 percent use data. Big bets are founder calls. Split opinions go to two or three engineers who build a quick POC for each option and test it live. The consumer app was a data call and the licensing platform a gut call.</p></div>
+    <div class="card reveal"><h3>Uncertainties</h3><p style="font-size:14.5px;margin:6px 0 0">The pace of AI is the main worry, and a wrong choice shows only when it is too late. Delay costs momentum, not current revenue. Will large platforms accept an outside approver, and will licensing demand outlast the current wave?</p></div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section class="ch alt" id="c3"><div class="wrap">
+  <div class="chead reveal"><div class="num">3</div><div><span class="pill v">Hypothesis-driven framework</span><h2>Five hypotheses, each built in the course's five steps</h2><div class="sub">Loti tests fast but judges each POC on its own. Turning the dilemma into hypotheses with fixed measures and thresholds lets every partner, POC and month of data update one view of build versus partner (Liedtka, n.d.).</div></div></div>
+  <div class="steps reveal">
+    <div class="step"><h4>X leads to Y because Z</h4><p>A causal claim with a mechanism that can be wrong</p></div>
+    <div class="step"><h4>Data and source</h4><p>Where each variable is recorded, inside Loti or in open data</p></div>
+    <div class="step"><h4>Measures for X and Y</h4><p>Operational definitions fixed before testing</p></div>
+    <div class="step"><h4>Two or more controls</h4><p>Partner size, client tier, time since launch</p></div>
+    <div class="step"><h4>Moderator M</h4><p>Tested as the interaction X &times; M</p></div>
+  </div>
+  <div class="formula reveal"><b>Y</b> = &beta;<sub>0</sub> + &beta;<sub>1</sub><i>X</i> + &beta;<sub>2</sub><u>M</u> + &beta;<sub>3</sub>(<i>X</i> &times; <u>M</u>) + &gamma;&middot;controls + &epsilon;</div>
+  <div class="hcards reveal" id="hcards"></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card reveal"><h3>Moderators</h3><div class="cap">Each is tested as an interaction with its core hypothesis.</div><div class="tblwrap" style="margin-top:10px"><table class="tbl" id="tMod"></table></div></div>
+    <div class="card reveal"><h3>Where the variation comes from</h3><p style="font-size:14.5px">Intra-firm, by comparing partners, clients and months within Loti, so each test gains power as data builds up. Inter-firm, by comparing 187 peer firms in Tracxn's synthetic media detection sector. Experiments are the gold standard, so H4 is specified as a randomised pilot.</p>
+      <div class="grid g2" style="gap:10px"><div class="tile" style="--c:var(--p)"><div class="big">Internal</div><div class="lbl">Evidence scoring, make-or-buy logic, breakeven sizing, resource check, predicted interaction</div></div><div class="tile" style="--c:var(--b)"><div class="big">External</div><div class="lbl">OLS with HC1 errors and logit on 187 peers, 8 models</div></div></div></div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<section class="ch" id="c4"><div class="wrap">
+  <div class="chead reveal"><div class="num">4</div><div><span class="pill p">Internal tests</span><h2>Testing H1 to H5 without Loti's internal dataset</h2><div class="sub">Loti's own logs are not public, so each hypothesis is tested the ways the course allows without a dataset. Evidence scoring, transaction cost logic and scenario sizing. The regressions Loti can run once it records the data are specified at the end.</div></div></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3>C1 Evidence test</h3><div class="tblwrap" style="margin-top:8px"><table class="tbl" id="tEvid"></table></div></div>
+    <div class="card reveal"><h3>Only H1 sits near the act zone</h3><div class="cap">Strength of evidence today against weight in the decision. A judgement map from the C1 verdicts, not measured data.</div><div class="chart tall"><canvas id="cEvid"></canvas></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>C2 Make-or-buy check</h3><div class="cap">Transaction cost logic says internalise when assets are specific, transactions frequent and uncertainty high.</div><div class="chart short"><canvas id="cTce"></canvas></div><div class="tblwrap"><table class="tbl" id="tTce"></table></div><div class="note r">Verdict. Make the rights and consent layer, buy generation from partners.</div></div>
+    <div class="card reveal"><h3>C3 Breakeven calculator</h3><div class="cap">Clients needed = fixed cost &divide; (price &times; (1 &minus; variable share)). Vermillio charges $4,000 a month, $48,000 a year (Axios, 2025).</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Annual price per client <output id="oPrice"></output></label><input type="range" id="sPrice" min="12000" max="96000" step="3000" value="48000"></div>
+        <div class="ctrl"><label>Annual fixed cost <output id="oFixed"></output></label><input type="range" id="sFixed" min="4" max="20" step="0.5" value="10"></div>
+        <div class="ctrl"><label>Variable cost share <output id="oVar"></output></label><input type="range" id="sVar" min="0" max="30" step="1" value="1"></div>
+      </div>
+      <div class="out"><div><b id="oNeed"></b><span>clients to break even</span></div><div><b id="oRev"></b><span>revenue at breakeven</span></div><div><b id="oCm"></b><span>contribution per client</span></div></div>
+      <div class="chart short"><canvas id="cBE"></canvas></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>Licensing on a partner's volume</h3><div class="cap">If a share of Kling's 600 million videos used a licensed likeness at a per-use fee.</div>
+      <div class="ctrls"><div class="ctrl"><label>Attach rate <output id="oAtt"></output></label><input type="range" id="sAtt" min="0.05" max="2" step="0.05" value="0.5"></div>
+      <div class="ctrl"><label>Fee per use <output id="oFee"></output></label><input type="range" id="sFee" min="0.25" max="5" step="0.25" value="1"></div></div>
+      <div class="out"><div><b id="oUses"></b><span>licensed uses</span></div><div><b id="oLic"></b><span>licensing revenue a year</span></div><div><b id="oLicBE"></b><span>of the $10M breakeven</span></div></div>
+      <div class="note">At 0.1 to 1 percent and $1 a use this gives $0.6 to 6 million. Partner volume can carry real licensing revenue, which supports H1.</div></div>
+    <div class="card reveal"><h3>C4 Resource check for H5</h3><div class="chart"><canvas id="cHead2"></canvas></div><div class="note w" id="h5note"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>C5 Predicted interaction for H1</h3><div class="cap">X on the horizontal axis and one line per moderator level, as taught in class. Move &beta;<sub>3</sub> to see what each result would look like. Illustrative, not measured.</div>
+      <div class="ctrls"><div class="ctrl"><label>Interaction &beta;<sub>3</sub> <output id="oB3"></output></label><input type="range" id="sB3" min="-40" max="80" step="5" value="50"></div></div>
+      <div class="chart short"><canvas id="cInter"></canvas></div><div class="note" id="interNote"></div></div>
+    <div class="card reveal"><h3>C6 Regressions Loti can run</h3><div class="cap">Each uses variation across partners, clients and months within Loti.</div><div class="tblwrap" style="margin-top:8px"><table class="tbl" id="tSpec"></table></div></div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<section class="ch alt" id="c5"><div class="wrap">
+  <div class="chead reveal"><div class="num">5</div><div><span class="pill b">External test</span><h2>Do broader young firms earn a funding premium?</h2><div class="sub">An inter-firm regression on all 187 firms in Tracxn's synthetic media detection sector. X is scope, the number of business segments a firm covers, a proxy for building more of the stack. M is whether the firm was founded in the GenAI era, 2022 or later, like Loti.</div></div></div>
+  <div class="grid g46">
+    <div class="card reveal"><h3>From 187 firms to three samples</h3><div class="funnel" id="funnel" style="margin-top:12px"></div><div class="cap">Funding amounts are disclosed for only <b id="fdisc"></b> firms. Unfunded firms enter Sample B as zero, firms with undisclosed rounds are dropped.</div></div>
+    <div class="card reveal"><h3>Variables</h3><div class="tblwrap"><table class="tbl"><tr><th>Role</th><th>Variable</th><th>Definition</th></tr>
+      <tr><td><span class="chip" style="background:var(--b-soft);color:var(--b)">Y</span></td><td>lfund, lemp, funded, alive</td><td>log(1 + funding $), log employees, any institutional round, not deadpooled</td></tr>
+      <tr><td><span class="chip" style="background:var(--p-soft);color:var(--p)">X</span></td><td>scope</td><td>Tracxn segment tags, 1 + the [+N] count</td></tr>
+      <tr><td><span class="chip" style="background:var(--v-soft);color:var(--v)">M</span></td><td>genai</td><td>1 if founded 2022 or later</td></tr>
+      <tr><td><span class="chip" style="background:var(--r-soft);color:#11875d">C</span></td><td>age, us, india, deepfake</td><td>years since founding, HQ dummies, deepfake-focused segment (robustness)</td></tr></table></div>
+      <div class="note">Robust HC1 standard errors on all OLS models. Logit for binary outcomes.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>Every firm, by scope and outcome</h3><div class="tabs"><button class="tab on" data-sc="f">Log funding</button><button class="tab" data-sc="e">Log employees</button></div><div class="chart tall"><canvas id="cScatter"></canvas></div><div class="cap">Points jittered horizontally. Lines are OLS fits for each era.</div></div>
+    <div class="card reveal"><h3>Coefficients with 95% CI</h3><select id="selModel" style="margin-top:6px"></select><div class="chart tall"><canvas id="cForest"></canvas></div><div class="cap">Orange means p &lt; 0.05.</div></div>
+  </div>
+  <div class="grid g64" style="margin-top:20px">
+    <div class="card reveal"><h3>Full regression output</h3><div id="fitLine" class="cap"></div><div class="tblwrap" style="margin-top:8px"><table class="tbl" id="tCoef"></table></div></div>
+    <div class="card reveal"><h3>Return to one more segment</h3><div class="chart"><canvas id="cSlopes"></canvas></div><div class="cap">Older firms &beta;<sub>1</sub>, GenAI-era firms &beta;<sub>1</sub> + &beta;<sub>3</sub> with delta-method 95% CI.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>Broader firms are funded more often</h3><div class="chart"><canvas id="cShare"></canvas></div><div class="cap">Share of the 128 firms in Sample B with institutional funding.</div></div>
+    <div class="card reveal"><h3>Summary across all eight models</h3><div class="tblwrap"><table class="tbl" id="tFit"></table></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card reveal"><h3>Scope distribution</h3><div class="chart short"><canvas id="cHist"></canvas></div></div>
+    <div class="card reveal"><h3>Where peers are based</h3><div class="chart short"><canvas id="cCountry"></canvas></div></div>
+    <div class="card reveal"><h3>Funding stage</h3><div class="chart short"><canvas id="cStage"></canvas></div></div>
+  </div>
+  <div class="card reveal" style="margin-top:20px"><h3>Descriptive statistics</h3><div class="tblwrap"><table class="tbl" id="tDesc"></table></div></div>
+  <div class="verdict-big reveal" style="margin-top:22px">
+    <div><span class="pill w">External verdict</span><h3 style="margin-top:8px">Breadth pays for older firms, not yet for young ones like Loti</h3><p>For firms founded before 2022 one more segment adds about 1.45 log points of funding, p = 0.004. For GenAI-era firms the effect is +0.63 with a 95% interval from &minus;0.52 to +1.77, and the interaction is not significant (p = 0.28). Investors do not yet reward a young firm for building more of the stack, which supports partnering first and keeping the build option small.</p></div>
+    <div><div class="small" style="color:#94a3b8">Funding slope, older firms</div><div class="meter"><i data-w="82" style="background:#94a3b8"></i></div><div class="small" style="color:#94a3b8">Funding slope, GenAI-era firms</div><div class="meter"><i data-w="35" style="background:var(--p)"></i></div><div class="small" style="color:#94a3b8">Employee slope, both eras</div><div class="meter"><i data-w="22" style="background:var(--r-)"></i></div></div>
+  </div>
+  <div class="note w" style="margin-top:16px"><b>Limits.</b> Scope is measured by Tracxn's segment tags. Funding is disclosed for only 33 firms. The link for older firms is likely partly reverse causality, since funded firms can afford to broaden. The peers are detection firms rather than licensing platforms. Results are sector averages, not a forecast for Loti.</div>
+</div></section>
+
+<!-- 6 -->
+<section class="ch" id="c6"><div class="wrap">
+  <div class="chead reveal"><div class="num">6</div><div><span class="pill r">Secondary research</span><h2>Public sources confirm most interview claims</h2><div class="sub">Loti does not publish revenue, pricing or client counts, so those remain estimates. Everything else was triangulated against press, filings and databases.</div></div></div>
+  <div class="card reveal"><div class="tblwrap"><table class="tbl" id="tClaims"></table></div></div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card reveal"><h3>Platform response varies widely</h3><div class="chart"><canvas id="cPlat"></canvas></div><div class="note b">Supports the partner-size moderator. Large engagement-driven platforms resist outside approval.</div><div class="cap">The Ankler (2026) via Mertz (2026), PR Newswire (2025)</div></div>
+    <div class="card reveal"><h3>Mid-sized partners grow fast</h3><div class="chart"><canvas id="cKling"></canvas></div><div class="note" id="klingNote"></div><div class="cap">Kuaishou Technology (2026), KrASIA (2026)</div></div>
+  </div>
+</div></section>
+
+<!-- 7 -->
+<section class="ch alt" id="c7"><div class="wrap">
+  <div class="chead reveal"><div class="num">7</div><div><span class="pill v">Continuous data system</span><h2>Light records on tools Loti already uses</h2><div class="sub">Loti gathers rich operational data. What it lacks is decision data in one place. Six records feed one warehouse and one founders' dashboard, reviewed monthly.</div></div></div>
+  <div class="flow reveal">
+    <div class="srcs">
+      <div style="--c:var(--p)"><b>Partner pipeline</b><small>Freshworks CRM &middot; H1</small></div>
+      <div style="--c:var(--v)"><b>Opt-in fields</b><small>Client portal &middot; H2, H3</small></div>
+      <div style="--c:var(--b)"><b>Licensing API metering</b><small>Daily calls, paid generations &middot; H1, H4</small></div>
+      <div style="--c:var(--warn)"><b>POC register</b><small>Shared sheet &middot; H4, H5</small></div>
+      <div style="--c:var(--r-)"><b>Takedown log</b><small>Existing &middot; H5, moderators</small></div>
+      <div style="--c:#64748b"><b>Finance sheet</b><small>Rippling &middot; H5</small></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="hub" style="background:linear-gradient(135deg,#1b2a4a,#2a78d6)"><b>Cloud data warehouse</b><small>joins on client and partner IDs</small></div>
+    <div class="arrow"></div>
+    <div class="hub" style="background:linear-gradient(135deg,#7c5cff,#eb6834)"><b>Founders' dashboard</b><small>each hypothesis supported, unclear or weakening</small></div>
+  </div>
+  <div class="cycle reveal">
+    <div class="cyc"><b>Record</b><small>daily and weekly</small></div>
+    <div class="cyc"><b>Combine</b><small>warehouse roll-up</small></div>
+    <div class="cyc"><b>Score</b><small>H1 to H5 dashboard</small></div>
+    <div class="cyc"><b>Decide</b><small>partner or build note</small></div>
+  </div>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card reveal"><h3>Who records</h3><p style="font-size:14px">Sales owns the pipeline, operations the opt-in log, data science the telemetry and monthly roll-up, and Luke the finance sheet.</p></div>
+    <div class="card reveal"><h3>Frequency</h3><p style="font-size:14px">API, sign-up and takedown data daily and automatic. Pipeline and POC register weekly. Hypotheses monthly, framework quarterly.</p></div>
+    <div class="card reveal"><h3>Standardisation</h3><p style="font-size:14px">One template per record, fixed stage names, a success threshold set before any POC starts, a one-page decision note after each review.</p></div>
+    <div class="card reveal"><h3>Training</h3><p style="font-size:14px">A 30 minute onboarding for sales and operations, plus a weekly missing-field check by data science.</p></div>
+  </div>
+</div></section>
+
+<!-- 8 -->
+<section class="ch" id="c8"><div class="wrap">
+  <div class="chead reveal"><div class="num">8</div><div><span class="pill r">Recommendation</span><h2>Partner now, keep building as a gated pilot</h2><div class="sub">Pursue partnering now and keep Loti's own ecosystem as a gated pilot, building it fully only after further testing. This is the first output of a system that updates the choice as partner usage, opt-in data and regulation change.</div></div></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3>How strong is each pillar of the case?</h3><div class="cap">Judgement scores that summarise sections 4 to 6.</div><div id="pillars" style="margin-top:10px"></div><div class="note r" style="margin-top:16px">Three pillars point the same way. Partner evidence is the strongest, make-or-buy logic says keep the rights layer and buy generation, and peers show no funding reward for young firms that build more of the stack. The build case rests on H4, which has no paying customer yet, so it stays a gated pilot.</div></div>
+    <div class="gatebox reveal"><h3 style="font-family:var(--serif)">Gate checker</h3><div class="cap">Set this month's signals and the decision rule updates.</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Live partners <output id="oPart"></output></label><input type="range" id="sPart" min="0" max="8" step="1" value="2"></div>
+        <div class="ctrl"><label>Growth in daily verification calls, 3 months <output id="oCalls"></output></label><input type="range" id="sCalls" min="-20" max="200" step="5" value="40"></div>
+        <div class="ctrl"><label>Paid generations a month in Loti's tool <output id="oGen"></output></label><input type="range" id="sGen" min="0" max="20000" step="500" value="0"></div>
+        <div class="ctrl"><label>Runway, months <output id="oRun"></output></label><input type="range" id="sRun" min="6" max="36" step="1" value="20"></div>
+        <div class="ctrl"><label>Takedown success <output id="oTk"></output></label><input type="range" id="sTk" min="80" max="100" step="1" value="95"></div>
+      </div>
+      <div id="lamps" style="margin-top:10px"></div><div class="decision" id="decision"></div><div class="cap">Thresholds are illustrative. Loti sets each one before the POC starts, per the standardisation rule in section 7.</div></div>
+  </div>
+  <div class="road reveal" style="margin-top:22px">
+    <div class="phase" style="background:linear-gradient(135deg,#2a78d6,#1b4f9a)"><h4>Set up and go live</h4><small>Months 0 to 3</small><ul><li>Pipeline, opt-in fields and POC register</li><li>Take Kling and Seedance live and measure usage</li><li>Paid pilot of Loti's tool with a few small advertisers</li></ul><div class="gate">Gate 1, month 3. Are partner calls rising?</div></div>
+    <div class="phase" style="background:linear-gradient(135deg,#7c5cff,#4d33c9)"><h4>Test</h4><small>Months 3 to 6</small><ul><li>Randomised pilot for H4</li><li>Monthly hypothesis reviews</li><li>Track partner API calls by size</li></ul><div class="gate">Gate 2, month 6. Did paid generations pass the threshold?</div></div>
+    <div class="phase" style="background:linear-gradient(135deg,#eb6834,#c0461a)"><h4>Scale what passes</h4><small>Months 6 to 12</small><ul><li>Scale partners or own tool</li><li>India as a licensing test market</li><li>Quarterly framework review</li></ul><div class="gate">Decision gates, not dates, set the pace</div></div>
+  </div>
+  <div class="card reveal" style="margin-top:20px"><h3>Signals to monitor</h3><div class="grid g5" style="gap:10px;margin-top:10px">
+    <div class="tile" style="--c:var(--p)"><div class="lbl"><b>H1</b> live partners and daily verification calls</div></div>
+    <div class="tile" style="--c:var(--v)"><div class="lbl"><b>H2, H3</b> opt-in by tier and country</div></div>
+    <div class="tile" style="--c:var(--b)"><div class="lbl"><b>H4</b> first paid generations in Loti's tool</div></div>
+    <div class="tile" style="--c:var(--r-)"><div class="lbl"><b>H5</b> takedown quality and runway</div></div>
+    <div class="tile" style="--c:#64748b"><div class="lbl"><b>M</b> approval rules, and partners building their own licensing</div></div></div></div>
+</div></section>
+
+<footer id="data"><div class="wrap">
+  <h3>Data, code and reproduction</h3>
+  <div class="dl">
+    <a href="https://github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic/blob/main/report/Loti_AI_MSME_Strategy_Diagnostic.pdf">Report<small>PDF and Word</small></a>
+    <a href="https://github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic/tree/main/data">Data<small>Tracxn peers, anonymised, plus open-data series</small></a>
+    <a href="https://github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic/tree/main/code">Code<small>four Python scripts</small></a>
+    <a href="https://github.com/harveyspecter-cmd/loti-ai-strategy-diagnostic/tree/main/outputs">Outputs<small>metrics.json, tables, figures</small></a>
+  </div>
+  <pre class="run">pip install -r requirements.txt
+python code/01_clean_tracxn.py      # 187 firms to samples A, B, C
+python code/02_regressions.py       # 8 models, HC1 errors, simple slopes
+python code/03_internal_tests.py    # breakeven, sizing, evidence, specs
+python code/04_figures.py           # static PNG figures</pre>
+  <p style="font-size:14px;max-width:920px">Every number on this page is read from <code>outputs/metrics.json</code>, written by the scripts above. Peer data come from Tracxn's synthetic media detection sector, accessed through the IIM Ahmedabad subscription, with firm names removed. Interview content is summarised with the interviewee's consent, and details he asked to keep private are left out.</p>
+  <h3 style="font-size:18px;margin-top:26px">References</h3>
+  <div class="refs" id="refs"></div>
+  <p style="font-size:13px;color:#64748b;margin-top:26px">Sushant Gaurav &middot; FSTDDM &middot; IIM Ahmedabad &middot; BPGP 2025-27</p>
+</div></footer>
+
+<script>__CHARTJS__</script>
+<script>
+const M = __METRICS__;
+const REFS = __REFS__;
+const DESC = __DESC__;
+</script>
+<script>__APPJS__</script>
+</body>
+</html>

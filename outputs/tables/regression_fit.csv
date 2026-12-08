@@ -1,0 +1,9 @@
+,formula,type,n,r2,adj_r2,f_p,pseudo_r2,llr_p
+A1_log_employees_main,lemp ~ scope + age + us + india,ols,105,0.44,0.417,0.0,,
+A2_log_employees_interaction,lemp ~ scope * genai + age + us + india,ols,105,0.485,0.453,0.0,,
+A3_log_employees_robust,lemp ~ scope * genai + age + us + india + deepfake,ols,105,0.493,0.456,0.0,,
+B1_log_funding_main,lfund ~ scope + age + us + india,ols,128,0.324,0.302,0.0,,
+B2_log_funding_interaction,lfund ~ scope * genai + age + us + india,ols,128,0.332,0.299,0.0,,
+B3_log_funding_robust,lfund ~ scope * genai + age + us + india + deepfake,ols,128,0.356,0.319,0.0,,
+B4_funded_logit,funded ~ scope * genai + age + us,logit,128,,,,0.223,0.0
+C1_survival_logit,alive ~ scope + age + us,logit,163,,,,0.052,0.1715

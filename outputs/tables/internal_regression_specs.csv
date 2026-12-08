@@ -1,0 +1,6 @@
+h,unit,y,x,m,controls,supports_if
+H1,Partner-month,Daily verification calls,Live integration,Approval rule,"Partner size, months since launch",b1 and b3 positive
+H2,"Client, logit",Opt-in,Tier B,India,"Months as client, agency",b1 positive
+H3,Client-month,Opt-in,Months on Watchtower,Viral incident,"Tier, country",b1 positive
+H4,Randomised pilot,Paid generations,Pilot access,Uses partner tool,"Advertiser size, category","b1 positive, revenue covers cost"
+H5,Month,Takedown success,Engineer-weeks on POCs,Runway,"Scan volume, platform mix",b1 not negative

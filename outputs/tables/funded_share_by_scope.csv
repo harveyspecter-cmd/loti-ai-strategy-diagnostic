@@ -1,0 +1,7 @@
+era,bucket,n,funded_share,mean_scope
+Founded 2022 or later,1 segment,30,0.067,1.0
+Founded 2022 or later,2 to 3 segments,35,0.114,2.229
+Founded 2022 or later,4 or more segments,10,0.3,4.7
+Founded before 2022,1 segment,7,0.286,1.0
+Founded before 2022,2 to 3 segments,17,0.294,2.294
+Founded before 2022,4 or more segments,29,0.586,5.207

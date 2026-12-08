@@ -1,0 +1,51 @@
+model,type,formula,term,coef,se,z,p,ci_low,ci_high
+A1_log_employees_main,ols,lemp ~ scope + age + us + india,Intercept,0.6039,0.2573,2.347,0.0189,0.0997,1.1081
+A1_log_employees_main,ols,lemp ~ scope + age + us + india,scope,0.1403,0.0815,1.722,0.085,-0.0193,0.2999
+A1_log_employees_main,ols,lemp ~ scope + age + us + india,age,0.1503,0.0232,6.482,0.0,0.1049,0.1958
+A1_log_employees_main,ols,lemp ~ scope + age + us + india,us,0.7512,0.3207,2.343,0.0192,0.1227,1.3798
+A1_log_employees_main,ols,lemp ~ scope + age + us + india,india,0.9938,0.3618,2.747,0.006,0.2846,1.703
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,Intercept,-0.6905,0.5533,-1.248,0.2121,-1.775,0.3941
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,scope,0.2315,0.1018,2.273,0.023,0.0319,0.431
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,genai,1.2609,0.591,2.133,0.0329,0.1025,2.4192
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,scope:genai,-0.0092,0.1359,-0.068,0.9458,-0.2755,0.2571
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,age,0.2129,0.0358,5.944,0.0,0.1427,0.2831
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,us,0.7813,0.3157,2.474,0.0133,0.1624,1.4001
+A2_log_employees_interaction,ols,lemp ~ scope * genai + age + us + india,india,0.9258,0.3407,2.718,0.0066,0.2581,1.5935
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,Intercept,-0.847,0.5567,-1.521,0.1281,-1.9381,0.2441
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,scope,0.2463,0.1018,2.42,0.0155,0.0468,0.4457
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,genai,1.2337,0.5912,2.087,0.0369,0.075,2.3924
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,scope:genai,0.0003,0.1392,0.002,0.9984,-0.2725,0.2731
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,age,0.2195,0.0365,6.02,0.0,0.1481,0.291
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,us,0.7618,0.3074,2.478,0.0132,0.1593,1.3644
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,india,0.8478,0.3526,2.404,0.0162,0.1567,1.5389
+A3_log_employees_robust,ols,lemp ~ scope * genai + age + us + india + deepfake,deepfake,0.4339,0.2918,1.487,0.137,-0.138,1.0058
+B1_log_funding_main,ols,lfund ~ scope + age + us + india,Intercept,-3.0569,0.7285,-4.196,0.0,-4.4848,-1.6291
+B1_log_funding_main,ols,lfund ~ scope + age + us + india,scope,1.1463,0.3781,3.032,0.0024,0.4052,1.8873
+B1_log_funding_main,ols,lfund ~ scope + age + us + india,age,0.4005,0.1401,2.86,0.0042,0.126,0.675
+B1_log_funding_main,ols,lfund ~ scope + age + us + india,us,3.229,1.2379,2.608,0.0091,0.8027,5.6553
+B1_log_funding_main,ols,lfund ~ scope + age + us + india,india,2.5703,1.3246,1.941,0.0523,-0.0258,5.1664
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,Intercept,-4.634,2.8494,-1.626,0.1039,-10.2188,0.9508
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,scope,1.4507,0.5061,2.867,0.0041,0.4588,2.4425
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,genai,2.5506,2.9172,0.874,0.3819,-3.1671,8.2683
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,scope:genai,-0.8247,0.767,-1.075,0.2823,-2.328,0.6787
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,age,0.4331,0.2171,1.995,0.0461,0.0076,0.8587
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,us,3.2454,1.2362,2.625,0.0087,0.8225,5.6683
+B2_log_funding_interaction,ols,lfund ~ scope * genai + age + us + india,india,2.8486,1.3309,2.14,0.0323,0.2401,5.457
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,Intercept,-5.2181,2.8327,-1.842,0.0655,-10.77,0.3338
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,scope,1.5124,0.5058,2.99,0.0028,0.5211,2.5036
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,genai,2.2141,2.8752,0.77,0.4413,-3.4213,7.8495
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,scope:genai,-0.7709,0.7498,-1.028,0.3039,-2.2404,0.6987
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,age,0.462,0.223,2.071,0.0383,0.0248,0.8991
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,us,3.0474,1.2021,2.535,0.0112,0.6912,5.4035
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,india,2.2828,1.3659,1.671,0.0947,-0.3943,4.9599
+B3_log_funding_robust,ols,lfund ~ scope * genai + age + us + india + deepfake,deepfake,2.7989,1.3173,2.125,0.0336,0.2171,5.3808
+B4_funded_logit,logit,funded ~ scope * genai + age + us,Intercept,-3.0379,1.0408,-2.919,0.0035,-5.0778,-0.998
+B4_funded_logit,logit,funded ~ scope * genai + age + us,scope,0.3939,0.1675,2.351,0.0187,0.0656,0.7223
+B4_funded_logit,logit,funded ~ scope * genai + age + us,genai,-0.6957,1.1861,-0.587,0.5575,-3.0205,1.6291
+B4_funded_logit,logit,funded ~ scope * genai + age + us,scope:genai,0.1141,0.2982,0.383,0.702,-0.4704,0.6986
+B4_funded_logit,logit,funded ~ scope * genai + age + us,age,0.0997,0.0546,1.826,0.0679,-0.0073,0.2068
+B4_funded_logit,logit,funded ~ scope * genai + age + us,us,0.8215,0.4883,1.682,0.0925,-0.1356,1.7786
+C1_survival_logit,logit,alive ~ scope + age + us,Intercept,3.2226,0.6403,5.033,0.0,1.9676,4.4776
+C1_survival_logit,logit,alive ~ scope + age + us,scope,-0.2205,0.1433,-1.539,0.1239,-0.5015,0.0604
+C1_survival_logit,logit,alive ~ scope + age + us,age,-0.037,0.0418,-0.886,0.3758,-0.119,0.0449
+C1_survival_logit,logit,alive ~ scope + age + us,us,0.5928,0.6867,0.863,0.388,-0.7532,1.9388

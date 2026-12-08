@@ -1,0 +1,3 @@
+model,older_slope,older_p,genai_slope,genai_se,genai_ci_low,genai_ci_high,interaction,interaction_p
+log_funding,1.451,0.0041,0.626,0.583,-0.516,1.768,-0.825,0.2823
+log_employees,0.231,0.023,0.222,0.095,0.037,0.408,-0.009,0.9458
